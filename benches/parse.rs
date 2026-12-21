@@ -5,7 +5,8 @@ use logsift::parse::parse_line;
 use logsift::summary::Summary;
 
 const JSON: &str = r#"{"time":"2026-12-01T10:01:10Z","level":"error","msg":"payment 1001 failed: card declined","route":"/api/pay","ms":512}"#;
-const LOGFMT: &str = r#"ts=2026-12-01T10:02:30Z level=info msg="queue drained" queue=emails took=12ms"#;
+const LOGFMT: &str =
+    r#"ts=2026-12-01T10:02:30Z level=info msg="queue drained" queue=emails took=12ms"#;
 const TEXT: &str = "2026-12-01 10:01:30,000 ERROR [worker-2] job 18 failed after 3 retries";
 
 fn parse(c: &mut Criterion) {
