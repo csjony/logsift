@@ -1,0 +1,7 @@
+{"time":"2026-12-01T10:00:00Z","level":"info","msg":"server started","port":8080}
+{"time":"2026-12-01T10:00:05Z","level":"info","msg":"GET /api/orders 200 in 12ms","route":"/api/orders"}
+{"time":"2026-12-01T10:00:06Z","level":"warn","msg":"slow query took 850ms","route":"/api/orders"}
+{"time":"2026-12-01T10:01:10Z","level":"error","msg":"payment 1001 failed: card declined","route":"/api/pay"}
+{"time":"2026-12-01T10:01:40Z","level":"error","msg":"payment 1002 failed: card declined","route":"/api/pay"}
+{"time":"2026-12-01T10:02:00Z","level":"info","msg":"GET /healthz 200 in 1ms","route":"/healthz"}
+{"time":"2026-12-01T10:03:00Z","level":"fatal","msg":"lost connection to 10.0.0.12:5432","route":"/api/pay"}
