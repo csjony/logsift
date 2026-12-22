@@ -1,0 +1,656 @@
+2026-12-01 14:00:09,462 INFO [worker-2] job 977 finished in 38s
+{"time": "2026-12-01T14:00:14Z", "level": "warn", "msg": "GET /healthz 201 in 84ms", "route": "/healthz", "status": 201, "request_id": "req-5f5228", "service": "api"}
+{"time": "2026-12-01T14:00:17Z", "level": "info", "msg": "GET /api/cart 200 in 72ms", "route": "/api/cart", "status": 200, "request_id": "req-157156", "service": "api"}
+2026-12-01 14:00:25,630 INFO [worker-3] job 769 finished in 40s
+2026-12-01 14:00:27,036 INFO [worker-1] job 164 finished in 16s
+ts=2026-12-01T14:00:29Z level=info service=payments msg="charged order 52767" order=52767 amount=230.75 provider=cardpay
+ts=2026-12-01T14:00:34Z level=info service=payments msg="charged order 93924" order=93924 amount=155.63 provider=cardpay
+ts=2026-12-01T14:00:36Z level=info service=payments msg="charged order 69943" order=69943 amount=340.35 provider=cardpay
+2026-12-01 14:00:44,724 INFO [worker-1] job 960 finished in 15s
+{"time": "2026-12-01T14:00:50Z", "level": "info", "msg": "GET /healthz 200 in 55ms", "route": "/healthz", "status": 200, "request_id": "req-3731f7", "service": "api"}
+{"time": "2026-12-01T14:00:56Z", "level": "info", "msg": "GET /api/orders 200 in 31ms", "route": "/api/orders", "status": 200, "request_id": "req-6b6014", "service": "api"}
+{"time": "2026-12-01T14:00:58Z", "level": "info", "msg": "POST /api/checkout 201 in 13ms", "route": "/api/checkout", "status": 201, "request_id": "req-65a07f", "service": "api"}
+{"time": "2026-12-01T14:01:04Z", "level": "info", "msg": "GET /api/products 200 in 5ms", "route": "/api/products", "status": 200, "request_id": "req-d1f231", "service": "api"}
+{"time": "2026-12-01T14:01:07Z", "level": "info", "msg": "GET /api/orders 200 in 11ms", "route": "/api/orders", "status": 200, "request_id": "req-ee0c98", "service": "api"}
+{"time": "2026-12-01T14:01:16Z", "level": "info", "msg": "GET /healthz 200 in 61ms", "route": "/healthz", "status": 200, "request_id": "req-61a163", "service": "api"}
+{"time": "2026-12-01T14:01:20Z", "level": "info", "msg": "POST /api/checkout 200 in 54ms", "route": "/api/checkout", "status": 200, "request_id": "req-d76d47", "service": "api"}
+{"time": "2026-12-01T14:01:25Z", "level": "info", "msg": "GET /healthz 200 in 6ms", "route": "/healthz", "status": 200, "request_id": "req-6be235", "service": "api"}
+{"time": "2026-12-01T14:01:29Z", "level": "info", "msg": "GET /healthz 404 in 16ms", "route": "/healthz", "status": 404, "request_id": "req-158f27", "service": "api"}
+{"time": "2026-12-01T14:01:33Z", "level": "warn", "msg": "GET /api/products 200 in 82ms", "route": "/api/products", "status": 200, "request_id": "req-a86cd8", "service": "api"}
+{"time": "2026-12-01T14:01:39Z", "level": "info", "msg": "GET /api/orders 200 in 30ms", "route": "/api/orders", "status": 200, "request_id": "req-7c6c30", "service": "api"}
+ts=2026-12-01T14:01:41Z level=info service=payments msg="charged order 58719" order=58719 amount=323.58 provider=cardpay
+2026-12-01 14:01:45,138 INFO [worker-3] job 595 finished in 12s
+{"time": "2026-12-01T14:01:49Z", "level": "info", "msg": "GET /api/cart 404 in 35ms", "route": "/api/cart", "status": 404, "request_id": "req-612d8d", "service": "api"}
+ts=2026-12-01T14:01:53Z level=info service=payments msg="charged order 82604" order=82604 amount=105.87 provider=cardpay
+2026-12-01 14:02:01,431 WARN [worker-1] retry 1 for job 718
+ts=2026-12-01T14:02:03Z level=info service=payments msg="charged order 43446" order=43446 amount=127.94 provider=cardpay
+{"time": "2026-12-01T14:02:11Z", "level": "info", "msg": "GET /healthz 201 in 41ms", "route": "/healthz", "status": 201, "request_id": "req-59d267", "service": "api"}
+{"time": "2026-12-01T14:02:14Z", "level": "warn", "msg": "POST /api/checkout 404 in 87ms", "route": "/api/checkout", "status": 404, "request_id": "req-25f5b0", "service": "api"}
+{"time": "2026-12-01T14:02:20Z", "level": "info", "msg": "GET /api/cart 200 in 12ms", "route": "/api/cart", "status": 200, "request_id": "req-89d3c9", "service": "api"}
+{"time": "2026-12-01T14:02:28Z", "level": "info", "msg": "GET /api/orders 200 in 26ms", "route": "/api/orders", "status": 200, "request_id": "req-905d4e", "service": "api"}
+ts=2026-12-01T14:02:35Z level=info service=payments msg="charged order 27246" order=27246 amount=52.46 provider=cardpay
+2026-12-01 14:02:39,750 INFO [worker-3] job 438 finished in 38s
+ts=2026-12-01T14:02:43Z level=info service=payments msg="charged order 12345" order=12345 amount=248.45 provider=cardpay
+2026-12-01 14:02:49,651 WARN [worker-3] retry 1 for job 121
+{"time": "2026-12-01T14:02:55Z", "level": "info", "msg": "GET /api/orders 200 in 61ms", "route": "/api/orders", "status": 200, "request_id": "req-bc4d1f", "service": "api"}
+2026-12-01 14:02:57,720 WARN [worker-3] retry 2 for job 854
+{"time": "2026-12-01T14:03:04Z", "level": "info", "msg": "POST /api/checkout 200 in 57ms", "route": "/api/checkout", "status": 200, "request_id": "req-0f7f81", "service": "api"}
+ts=2026-12-01T14:03:13Z level=info service=payments msg="charged order 91914" order=91914 amount=344.48 provider=cardpay
+ts=2026-12-01T14:03:21Z level=info service=payments msg="charged order 89805" order=89805 amount=41.10 provider=cardpay
+ts=2026-12-01T14:03:24Z level=info service=payments msg="charged order 43712" order=43712 amount=218.93 provider=cardpay
+{"time": "2026-12-01T14:03:31Z", "level": "info", "msg": "GET /healthz 201 in 60ms", "route": "/healthz", "status": 201, "request_id": "req-ecdcd2", "service": "api"}
+ts=2026-12-01T14:03:34Z level=info service=payments msg="charged order 77440" order=77440 amount=20.39 provider=cardpay
+{"time": "2026-12-01T14:03:37Z", "level": "info", "msg": "GET /api/cart 200 in 67ms", "route": "/api/cart", "status": 200, "request_id": "req-f8fbf5", "service": "api"}
+2026-12-01 14:03:43,146 INFO [worker-2] job 476 finished in 13s
+ts=2026-12-01T14:03:47Z level=info service=payments msg="charged order 54895" order=54895 amount=342.56 provider=cardpay
+2026-12-01 14:03:56,681 INFO [worker-2] job 434 finished in 28s
+2026-12-01 14:04:01,597 INFO [worker-1] job 493 finished in 14s
+{"time": "2026-12-01T14:04:05Z", "level": "info", "msg": "GET /api/products 200 in 12ms", "route": "/api/products", "status": 200, "request_id": "req-8db834", "service": "api"}
+{"time": "2026-12-01T14:04:09Z", "level": "info", "msg": "POST /api/checkout 200 in 31ms", "route": "/api/checkout", "status": 200, "request_id": "req-d3f5d0", "service": "api"}
+ts=2026-12-01T14:04:17Z level=info service=payments msg="charged order 74733" order=74733 amount=349.40 provider=cardpay
+{"time": "2026-12-01T14:04:26Z", "level": "warn", "msg": "GET /api/orders 200 in 81ms", "route": "/api/orders", "status": 200, "request_id": "req-153df7", "service": "api"}
+ts=2026-12-01T14:04:32Z level=info service=payments msg="charged order 50505" order=50505 amount=337.72 provider=cardpay
+ts=2026-12-01T14:04:34Z level=info service=payments msg="charged order 63108" order=63108 amount=237.24 provider=cardpay
+ts=2026-12-01T14:04:36Z level=info service=payments msg="charged order 44919" order=44919 amount=126.99 provider=cardpay
+ts=2026-12-01T14:04:40Z level=info service=payments msg="charged order 92467" order=92467 amount=64.57 provider=cardpay
+ts=2026-12-01T14:04:43Z level=info service=payments msg="charged order 95857" order=95857 amount=332.47 provider=cardpay
+ts=2026-12-01T14:04:46Z level=info service=payments msg="charged order 36128" order=36128 amount=248.32 provider=cardpay
+ts=2026-12-01T14:04:50Z level=info service=payments msg="charged order 71892" order=71892 amount=278.91 provider=cardpay
+{"time": "2026-12-01T14:04:52Z", "level": "info", "msg": "GET /api/products 200 in 73ms", "route": "/api/products", "status": 200, "request_id": "req-5181a9", "service": "api"}
+2026-12-01 14:05:00,089 INFO [worker-1] job 816 finished in 25s
+{"time": "2026-12-01T14:05:04Z", "level": "info", "msg": "GET /api/cart 200 in 52ms", "route": "/api/cart", "status": 200, "request_id": "req-afaa7c", "service": "api"}
+{"time": "2026-12-01T14:05:13Z", "level": "warn", "msg": "GET /api/cart 200 in 86ms", "route": "/api/cart", "status": 200, "request_id": "req-3f394d", "service": "api"}
+{"time": "2026-12-01T14:05:18Z", "level": "info", "msg": "POST /api/checkout 200 in 43ms", "route": "/api/checkout", "status": 200, "request_id": "req-a40ac7", "service": "api"}
+2026-12-01 14:05:24,356 INFO [worker-1] job 976 finished in 3s
+{"time": "2026-12-01T14:05:33Z", "level": "info", "msg": "POST /api/checkout 200 in 66ms", "route": "/api/checkout", "status": 200, "request_id": "req-0e8bcd", "service": "api"}
+2026-12-01 14:05:38,819 WARN [worker-2] retry 3 for job 165
+ts=2026-12-01T14:05:45Z level=info service=payments msg="charged order 28415" order=28415 amount=245.19 provider=cardpay
+2026-12-01 14:05:54,971 INFO [worker-3] job 604 finished in 15s
+ts=2026-12-01T14:06:03Z level=info service=payments msg="charged order 48033" order=48033 amount=378.71 provider=cardpay
+ts=2026-12-01T14:06:07Z level=info service=payments msg="charged order 83396" order=83396 amount=136.39 provider=cardpay
+2026-12-01 14:06:15,213 INFO [worker-3] job 990 finished in 10s
+ts=2026-12-01T14:06:21Z level=info service=payments msg="charged order 36341" order=36341 amount=215.68 provider=cardpay
+ts=2026-12-01T14:06:24Z level=info service=payments msg="charged order 89328" order=89328 amount=198.03 provider=cardpay
+ts=2026-12-01T14:06:26Z level=info service=payments msg="charged order 62505" order=62505 amount=283.72 provider=cardpay
+{"time": "2026-12-01T14:06:29Z", "level": "info", "msg": "GET /api/cart 200 in 72ms", "route": "/api/cart", "status": 200, "request_id": "req-eaf982", "service": "api"}
+2026-12-01 14:06:37,275 INFO [worker-2] job 919 finished in 32s
+{"time": "2026-12-01T14:06:41Z", "level": "info", "msg": "POST /api/checkout 404 in 44ms", "route": "/api/checkout", "status": 404, "request_id": "req-379c35", "service": "api"}
+{"time": "2026-12-01T14:06:46Z", "level": "info", "msg": "GET /api/orders 200 in 20ms", "route": "/api/orders", "status": 200, "request_id": "req-0baa99", "service": "api"}
+{"time": "2026-12-01T14:06:48Z", "level": "info", "msg": "GET /api/cart 200 in 40ms", "route": "/api/cart", "status": 200, "request_id": "req-a4e7f6", "service": "api"}
+{"time": "2026-12-01T14:06:55Z", "level": "info", "msg": "POST /api/checkout 200 in 67ms", "route": "/api/checkout", "status": 200, "request_id": "req-3edd75", "service": "api"}
+ts=2026-12-01T14:07:01Z level=info service=payments msg="charged order 79514" order=79514 amount=228.02 provider=cardpay
+ts=2026-12-01T14:07:09Z level=info service=payments msg="charged order 79382" order=79382 amount=320.20 provider=cardpay
+2026-12-01 14:07:14,223 INFO [worker-3] job 646 finished in 35s
+{"time": "2026-12-01T14:07:18Z", "level": "info", "msg": "GET /api/products 200 in 44ms", "route": "/api/products", "status": 200, "request_id": "req-a14629", "service": "api"}
+{"time": "2026-12-01T14:07:23Z", "level": "info", "msg": "GET /api/cart 200 in 21ms", "route": "/api/cart", "status": 200, "request_id": "req-7a8bc0", "service": "api"}
+ts=2026-12-01T14:07:27Z level=info service=payments msg="charged order 44012" order=44012 amount=203.12 provider=cardpay
+2026-12-01 14:07:35,808 INFO [worker-3] job 531 finished in 13s
+ts=2026-12-01T14:07:43Z level=info service=payments msg="charged order 12327" order=12327 amount=54.25 provider=cardpay
+2026-12-01 14:07:50,721 INFO [worker-1] job 469 finished in 22s
+2026-12-01 14:07:55,024 WARN [worker-1] retry 3 for job 593
+{"time": "2026-12-01T14:08:04Z", "level": "info", "msg": "GET /api/cart 200 in 30ms", "route": "/api/cart", "status": 200, "request_id": "req-5850d3", "service": "api"}
+2026-12-01 14:08:08,593 WARN [worker-1] retry 3 for job 789
+{"time": "2026-12-01T14:08:17Z", "level": "info", "msg": "GET /api/orders 200 in 54ms", "route": "/api/orders", "status": 200, "request_id": "req-ef155d", "service": "api"}
+ts=2026-12-01T14:08:25Z level=info service=payments msg="charged order 66371" order=66371 amount=112.76 provider=cardpay
+{"time": "2026-12-01T14:08:32Z", "level": "info", "msg": "GET /api/orders 200 in 27ms", "route": "/api/orders", "status": 200, "request_id": "req-d0df96", "service": "api"}
+{"time": "2026-12-01T14:08:41Z", "level": "info", "msg": "GET /api/products 201 in 28ms", "route": "/api/products", "status": 201, "request_id": "req-5484ed", "service": "api"}
+ts=2026-12-01T14:08:44Z level=info service=payments msg="charged order 12020" order=12020 amount=170.10 provider=cardpay
+ts=2026-12-01T14:08:52Z level=info service=payments msg="charged order 35027" order=35027 amount=263.74 provider=cardpay
+2026-12-01 14:08:59,933 WARN [worker-2] retry 3 for job 364
+2026-12-01 14:09:03,918 INFO [worker-1] job 515 finished in 35s
+ts=2026-12-01T14:09:10Z level=info service=payments msg="charged order 33796" order=33796 amount=212.26 provider=cardpay
+{"time": "2026-12-01T14:09:14Z", "level": "info", "msg": "GET /api/products 200 in 64ms", "route": "/api/products", "status": 200, "request_id": "req-33a457", "service": "api"}
+2026-12-01 14:09:16,050 INFO [worker-3] job 754 finished in 20s
+{"time": "2026-12-01T14:09:23Z", "level": "info", "msg": "POST /api/checkout 404 in 27ms", "route": "/api/checkout", "status": 404, "request_id": "req-2756c8", "service": "api"}
+ts=2026-12-01T14:09:31Z level=info service=payments msg="charged order 75220" order=75220 amount=333.27 provider=cardpay
+ts=2026-12-01T14:09:34Z level=info service=payments msg="charged order 85355" order=85355 amount=16.14 provider=cardpay
+ts=2026-12-01T14:09:37Z level=info service=payments msg="charged order 43637" order=43637 amount=232.51 provider=cardpay
+ts=2026-12-01T14:09:39Z level=info service=payments msg="charged order 94935" order=94935 amount=197.01 provider=cardpay
+{"time": "2026-12-01T14:09:42Z", "level": "info", "msg": "GET /api/products 200 in 74ms", "route": "/api/products", "status": 200, "request_id": "req-d4d4f5", "service": "api"}
+ts=2026-12-01T14:09:45Z level=info service=payments msg="charged order 94496" order=94496 amount=44.70 provider=cardpay
+{"time": "2026-12-01T14:09:47Z", "level": "info", "msg": "GET /api/cart 201 in 64ms", "route": "/api/cart", "status": 201, "request_id": "req-56973e", "service": "api"}
+ts=2026-12-01T14:09:56Z level=info service=payments msg="charged order 88192" order=88192 amount=34.54 provider=cardpay
+{"time": "2026-12-01T14:10:05Z", "level": "info", "msg": "GET /healthz 201 in 80ms", "route": "/healthz", "status": 201, "request_id": "req-9ff22d", "service": "api"}
+ts=2026-12-01T14:10:12Z level=info service=payments msg="charged order 73339" order=73339 amount=340.34 provider=cardpay
+ts=2026-12-01T14:10:18Z level=info service=payments msg="charged order 48802" order=48802 amount=18.01 provider=cardpay
+ts=2026-12-01T14:10:23Z level=info service=payments msg="charged order 92967" order=92967 amount=85.52 provider=cardpay
+{"time": "2026-12-01T14:10:31Z", "level": "info", "msg": "GET /api/products 201 in 10ms", "route": "/api/products", "status": 201, "request_id": "req-a37368", "service": "api"}
+ts=2026-12-01T14:10:34Z level=info service=payments msg="charged order 39321" order=39321 amount=224.92 provider=cardpay
+{"time": "2026-12-01T14:10:43Z", "level": "info", "msg": "GET /api/cart 200 in 70ms", "route": "/api/cart", "status": 200, "request_id": "req-326b0b", "service": "api"}
+{"time": "2026-12-01T14:10:52Z", "level": "info", "msg": "GET /api/cart 404 in 18ms", "route": "/api/cart", "status": 404, "request_id": "req-19cdfe", "service": "api"}
+{"time": "2026-12-01T14:11:00Z", "level": "info", "msg": "GET /api/cart 200 in 49ms", "route": "/api/cart", "status": 200, "request_id": "req-4f3800", "service": "api"}
+{"time": "2026-12-01T14:11:03Z", "level": "info", "msg": "GET /api/cart 201 in 62ms", "route": "/api/cart", "status": 201, "request_id": "req-8635d3", "service": "api"}
+{"time": "2026-12-01T14:11:11Z", "level": "info", "msg": "GET /healthz 200 in 41ms", "route": "/healthz", "status": 200, "request_id": "req-41fb75", "service": "api"}
+{"time": "2026-12-01T14:11:16Z", "level": "info", "msg": "GET /healthz 200 in 68ms", "route": "/healthz", "status": 200, "request_id": "req-b7e6f3", "service": "api"}
+{"time": "2026-12-01T14:11:22Z", "level": "info", "msg": "GET /healthz 404 in 28ms", "route": "/healthz", "status": 404, "request_id": "req-8ea9fd", "service": "api"}
+{"time": "2026-12-01T14:11:27Z", "level": "warn", "msg": "GET /api/cart 404 in 87ms", "route": "/api/cart", "status": 404, "request_id": "req-645732", "service": "api"}
+ts=2026-12-01T14:11:29Z level=info service=payments msg="charged order 11242" order=11242 amount=143.33 provider=cardpay
+{"time": "2026-12-01T14:11:37Z", "level": "info", "msg": "GET /api/orders 200 in 32ms", "route": "/api/orders", "status": 200, "request_id": "req-8e7bd0", "service": "api"}
+ts=2026-12-01T14:11:40Z level=info service=payments msg="charged order 98641" order=98641 amount=87.70 provider=cardpay
+ts=2026-12-01T14:11:45Z level=info service=payments msg="charged order 58913" order=58913 amount=252.61 provider=cardpay
+{"time": "2026-12-01T14:11:52Z", "level": "info", "msg": "GET /api/products 201 in 21ms", "route": "/api/products", "status": 201, "request_id": "req-2610c3", "service": "api"}
+{"time": "2026-12-01T14:11:55Z", "level": "info", "msg": "GET /healthz 200 in 60ms", "route": "/healthz", "status": 200, "request_id": "req-d945c1", "service": "api"}
+{"time": "2026-12-01T14:12:01Z", "level": "info", "msg": "GET /api/cart 200 in 23ms", "route": "/api/cart", "status": 200, "request_id": "req-a69999", "service": "api"}
+ts=2026-12-01T14:12:07Z level=info service=payments msg="charged order 34099" order=34099 amount=223.83 provider=cardpay
+ts=2026-12-01T14:12:14Z level=info service=payments msg="charged order 70557" order=70557 amount=170.10 provider=cardpay
+{"time": "2026-12-01T14:12:17Z", "level": "info", "msg": "GET /healthz 201 in 63ms", "route": "/healthz", "status": 201, "request_id": "req-990593", "service": "api"}
+{"time": "2026-12-01T14:12:19Z", "level": "info", "msg": "GET /api/cart 404 in 14ms", "route": "/api/cart", "status": 404, "request_id": "req-9b8c5c", "service": "api"}
+ts=2026-12-01T14:12:28Z level=info service=payments msg="charged order 52984" order=52984 amount=149.18 provider=cardpay
+{"time": "2026-12-01T14:12:33Z", "level": "info", "msg": "GET /api/products 200 in 19ms", "route": "/api/products", "status": 200, "request_id": "req-a51789", "service": "api"}
+ts=2026-12-01T14:12:42Z level=info service=payments msg="charged order 46595" order=46595 amount=229.67 provider=cardpay
+{"time": "2026-12-01T14:12:48Z", "level": "info", "msg": "GET /api/cart 201 in 70ms", "route": "/api/cart", "status": 201, "request_id": "req-7f21dc", "service": "api"}
+{"time": "2026-12-01T14:12:51Z", "level": "info", "msg": "GET /api/products 200 in 50ms", "route": "/api/products", "status": 200, "request_id": "req-ca8d57", "service": "api"}
+ts=2026-12-01T14:12:59Z level=info service=payments msg="charged order 83899" order=83899 amount=193.49 provider=cardpay
+2026-12-01 14:13:03,180 WARN [worker-1] retry 2 for job 676
+2026-12-01 14:13:09,059 INFO [worker-3] job 326 finished in 37s
+2026-12-01 14:13:15,065 INFO [worker-2] job 766 finished in 20s
+{"time": "2026-12-01T14:13:18Z", "level": "info", "msg": "GET /api/products 200 in 44ms", "route": "/api/products", "status": 200, "request_id": "req-2b5dc9", "service": "api"}
+ts=2026-12-01T14:13:20Z level=info service=payments msg="charged order 28858" order=28858 amount=54.95 provider=cardpay
+{"time": "2026-12-01T14:13:28Z", "level": "info", "msg": "GET /api/cart 201 in 70ms", "route": "/api/cart", "status": 201, "request_id": "req-ad2463", "service": "api"}
+{"time": "2026-12-01T14:13:37Z", "level": "warn", "msg": "GET /api/products 200 in 90ms", "route": "/api/products", "status": 200, "request_id": "req-45ff93", "service": "api"}
+{"time": "2026-12-01T14:13:46Z", "level": "info", "msg": "GET /api/orders 404 in 9ms", "route": "/api/orders", "status": 404, "request_id": "req-d23ae3", "service": "api"}
+2026-12-01 14:13:53,853 WARN [worker-2] retry 2 for job 925
+ts=2026-12-01T14:13:55Z level=info service=payments msg="charged order 11330" order=11330 amount=61.53 provider=cardpay
+2026-12-01 14:14:03,166 INFO [worker-3] job 351 finished in 25s
+{"time": "2026-12-01T14:14:07Z", "level": "info", "msg": "POST /api/checkout 201 in 71ms", "route": "/api/checkout", "status": 201, "request_id": "req-958438", "service": "api"}
+2026-12-01 14:14:13,315 INFO [worker-2] job 160 finished in 20s
+ts=2026-12-01T14:14:17Z level=info service=payments msg="charged order 33518" order=33518 amount=36.96 provider=cardpay
+{"time": "2026-12-01T14:14:26Z", "level": "info", "msg": "POST /api/checkout 200 in 44ms", "route": "/api/checkout", "status": 200, "request_id": "req-37a45e", "service": "api"}
+{"time": "2026-12-01T14:14:31Z", "level": "info", "msg": "GET /api/cart 404 in 34ms", "route": "/api/cart", "status": 404, "request_id": "req-f19e82", "service": "api"}
+{"time": "2026-12-01T14:14:36Z", "level": "info", "msg": "GET /api/products 201 in 26ms", "route": "/api/products", "status": 201, "request_id": "req-9f9b15", "service": "api"}
+2026-12-01 14:14:45,936 INFO [worker-2] job 596 finished in 36s
+{"time": "2026-12-01T14:14:48Z", "level": "info", "msg": "GET /api/cart 201 in 10ms", "route": "/api/cart", "status": 201, "request_id": "req-6f51af", "service": "api"}
+2026-12-01 14:14:52,813 INFO [worker-3] job 494 finished in 18s
+ts=2026-12-01T14:14:54Z level=info service=payments msg="charged order 41144" order=41144 amount=10.60 provider=cardpay
+{"time": "2026-12-01T14:15:01Z", "level": "warn", "msg": "GET /api/cart 201 in 81ms", "route": "/api/cart", "status": 201, "request_id": "req-50885d", "service": "api"}
+{"time": "2026-12-01T14:15:09Z", "level": "info", "msg": "GET /api/products 200 in 37ms", "route": "/api/products", "status": 200, "request_id": "req-4321b1", "service": "api"}
+ts=2026-12-01T14:15:15Z level=info service=payments msg="charged order 16939" order=16939 amount=82.73 provider=cardpay
+{"time": "2026-12-01T14:15:19Z", "level": "info", "msg": "GET /api/cart 200 in 14ms", "route": "/api/cart", "status": 200, "request_id": "req-b415a7", "service": "api"}
+ts=2026-12-01T14:15:25Z level=info service=payments msg="charged order 79199" order=79199 amount=54.61 provider=cardpay
+{"time": "2026-12-01T14:15:34Z", "level": "info", "msg": "GET /healthz 404 in 68ms", "route": "/healthz", "status": 404, "request_id": "req-9b70b0", "service": "api"}
+ts=2026-12-01T14:15:36Z level=info service=payments msg="charged order 64653" order=64653 amount=103.87 provider=cardpay
+ts=2026-12-01T14:15:39Z level=info service=payments msg="charged order 67696" order=67696 amount=111.04 provider=cardpay
+ts=2026-12-01T14:15:47Z level=info service=payments msg="charged order 30650" order=30650 amount=164.40 provider=cardpay
+{"time": "2026-12-01T14:15:53Z", "level": "info", "msg": "GET /healthz 200 in 63ms", "route": "/healthz", "status": 200, "request_id": "req-22531d", "service": "api"}
+{"time": "2026-12-01T14:16:00Z", "level": "warn", "msg": "GET /api/cart 200 in 89ms", "route": "/api/cart", "status": 200, "request_id": "req-c9d957", "service": "api"}
+ts=2026-12-01T14:16:09Z level=info service=payments msg="charged order 25976" order=25976 amount=339.56 provider=cardpay
+2026-12-01 14:16:11,486 INFO [worker-3] job 828 finished in 37s
+{"time": "2026-12-01T14:16:14Z", "level": "warn", "msg": "GET /api/orders 200 in 82ms", "route": "/api/orders", "status": 200, "request_id": "req-4de43f", "service": "api"}
+ts=2026-12-01T14:16:20Z level=info service=payments msg="charged order 80748" order=80748 amount=388.38 provider=cardpay
+ts=2026-12-01T14:16:27Z level=info service=payments msg="charged order 82821" order=82821 amount=346.11 provider=cardpay
+{"time": "2026-12-01T14:16:33Z", "level": "info", "msg": "POST /api/checkout 200 in 46ms", "route": "/api/checkout", "status": 200, "request_id": "req-9e92ed", "service": "api"}
+ts=2026-12-01T14:16:39Z level=info service=payments msg="charged order 93928" order=93928 amount=174.57 provider=cardpay
+{"time": "2026-12-01T14:16:47Z", "level": "info", "msg": "GET /api/cart 404 in 16ms", "route": "/api/cart", "status": 404, "request_id": "req-434c02", "service": "api"}
+{"time": "2026-12-01T14:16:51Z", "level": "info", "msg": "POST /api/checkout 200 in 63ms", "route": "/api/checkout", "status": 200, "request_id": "req-2e21a3", "service": "api"}
+{"time": "2026-12-01T14:16:54Z", "level": "info", "msg": "GET /api/cart 200 in 59ms", "route": "/api/cart", "status": 200, "request_id": "req-d04d7a", "service": "api"}
+{"time": "2026-12-01T14:16:57Z", "level": "info", "msg": "POST /api/checkout 404 in 21ms", "route": "/api/checkout", "status": 404, "request_id": "req-693129", "service": "api"}
+2026-12-01 14:17:01,339 INFO [worker-2] job 495 finished in 40s
+ts=2026-12-01T14:17:03Z level=info service=payments msg="charged order 90359" order=90359 amount=363.40 provider=cardpay
+ts=2026-12-01T14:17:08Z level=info service=payments msg="charged order 89770" order=89770 amount=276.02 provider=cardpay
+{"time": "2026-12-01T14:17:14Z", "level": "warn", "msg": "GET /api/products 200 in 87ms", "route": "/api/products", "status": 200, "request_id": "req-e1e957", "service": "api"}
+ts=2026-12-01T14:17:17Z level=info service=payments msg="charged order 36854" order=36854 amount=265.42 provider=cardpay
+2026-12-01 14:17:23,162 INFO [worker-3] job 726 finished in 35s
+ts=2026-12-01T14:17:29Z level=info service=payments msg="charged order 56210" order=56210 amount=318.64 provider=cardpay
+ts=2026-12-01T14:17:33Z level=info service=payments msg="charged order 35974" order=35974 amount=269.91 provider=cardpay
+ts=2026-12-01T14:17:38Z level=info service=payments msg="charged order 13500" order=13500 amount=326.84 provider=cardpay
+ts=2026-12-01T14:17:43Z level=info service=payments msg="charged order 27861" order=27861 amount=130.61 provider=cardpay
+ts=2026-12-01T14:17:51Z level=info service=payments msg="charged order 53146" order=53146 amount=51.46 provider=cardpay
+{"time": "2026-12-01T14:17:57Z", "level": "info", "msg": "GET /api/orders 201 in 21ms", "route": "/api/orders", "status": 201, "request_id": "req-7a2dc6", "service": "api"}
+ts=2026-12-01T14:18:00Z level=info service=payments msg="charged order 44651" order=44651 amount=91.95 provider=cardpay
+ts=2026-12-01T14:18:07Z level=info service=payments msg="charged order 26076" order=26076 amount=6.36 provider=cardpay
+{"time": "2026-12-01T14:18:14Z", "level": "info", "msg": "GET /healthz 200 in 25ms", "route": "/healthz", "status": 200, "request_id": "req-5f038d", "service": "api"}
+{"time": "2026-12-01T14:18:17Z", "level": "warn", "msg": "POST /api/checkout 200 in 88ms", "route": "/api/checkout", "status": 200, "request_id": "req-46c8db", "service": "api"}
+ts=2026-12-01T14:18:23Z level=info service=payments msg="charged order 60022" order=60022 amount=319.75 provider=cardpay
+{"time": "2026-12-01T14:18:25Z", "level": "info", "msg": "POST /api/checkout 201 in 8ms", "route": "/api/checkout", "status": 201, "request_id": "req-49358c", "service": "api"}
+{"time": "2026-12-01T14:18:33Z", "level": "info", "msg": "POST /api/checkout 200 in 47ms", "route": "/api/checkout", "status": 200, "request_id": "req-435080", "service": "api"}
+{"time": "2026-12-01T14:18:39Z", "level": "warn", "msg": "GET /api/products 200 in 86ms", "route": "/api/products", "status": 200, "request_id": "req-1362cd", "service": "api"}
+{"time": "2026-12-01T14:18:43Z", "level": "info", "msg": "POST /api/checkout 404 in 17ms", "route": "/api/checkout", "status": 404, "request_id": "req-f09804", "service": "api"}
+{"time": "2026-12-01T14:18:50Z", "level": "info", "msg": "GET /healthz 404 in 56ms", "route": "/healthz", "status": 404, "request_id": "req-90298d", "service": "api"}
+2026-12-01 14:18:59,418 INFO [worker-3] job 574 finished in 8s
+2026-12-01 14:19:02,537 INFO [worker-2] job 638 finished in 27s
+{"time": "2026-12-01T14:19:04Z", "level": "warn", "msg": "GET /api/orders 200 in 82ms", "route": "/api/orders", "status": 200, "request_id": "req-ddcf14", "service": "api"}
+ts=2026-12-01T14:19:12Z level=info service=payments msg="charged order 49944" order=49944 amount=308.08 provider=cardpay
+{"time": "2026-12-01T14:19:17Z", "level": "info", "msg": "POST /api/checkout 200 in 68ms", "route": "/api/checkout", "status": 200, "request_id": "req-cb1f72", "service": "api"}
+{"time": "2026-12-01T14:19:19Z", "level": "info", "msg": "GET /api/orders 404 in 34ms", "route": "/api/orders", "status": 404, "request_id": "req-9cd332", "service": "api"}
+2026-12-01 14:19:27,989 INFO [worker-3] job 170 finished in 24s
+ts=2026-12-01T14:19:35Z level=info service=payments msg="charged order 31512" order=31512 amount=118.83 provider=cardpay
+ts=2026-12-01T14:19:43Z level=info service=payments msg="charged order 19403" order=19403 amount=55.66 provider=cardpay
+{"time": "2026-12-01T14:19:47Z", "level": "info", "msg": "GET /healthz 404 in 62ms", "route": "/healthz", "status": 404, "request_id": "req-004b92", "service": "api"}
+{"time": "2026-12-01T14:19:53Z", "level": "info", "msg": "GET /api/products 200 in 45ms", "route": "/api/products", "status": 200, "request_id": "req-581211", "service": "api"}
+{"time": "2026-12-01T14:19:56Z", "level": "info", "msg": "POST /api/checkout 404 in 54ms", "route": "/api/checkout", "status": 404, "request_id": "req-4855b8", "service": "api"}
+ts=2026-12-01T14:20:03Z level=error service=payments msg="charge for order 40250 failed: upstream timeout after 3000ms" order=40250 provider=cardpay
+{"time": "2026-12-01T14:20:05Z", "level": "info", "msg": "GET /api/products 200 in 45ms", "route": "/api/products", "status": 200, "request_id": "req-ff30a3", "service": "api"}
+2026-12-01 14:20:09,899 INFO [worker-2] job 895 finished in 19s
+{"time": "2026-12-01T14:20:11Z", "level": "info", "msg": "GET /api/products 201 in 6ms", "route": "/api/products", "status": 201, "request_id": "req-580160", "service": "api"}
+ts=2026-12-01T14:20:16Z level=error service=payments msg="charge for order 40961 failed: upstream timeout after 3000ms" order=40961 provider=cardpay
+ts=2026-12-01T14:20:18Z level=error service=payments msg="charge for order 50118 failed: upstream timeout after 3000ms" order=50118 provider=cardpay
+2026-12-01 14:20:25,730 INFO [worker-2] job 380 finished in 22s
+{"time": "2026-12-01T14:20:34Z", "level": "info", "msg": "GET /api/cart 200 in 43ms", "route": "/api/cart", "status": 200, "request_id": "req-3dc6d6", "service": "api"}
+{"time": "2026-12-01T14:20:39Z", "level": "warn", "msg": "GET /api/cart 404 in 89ms", "route": "/api/cart", "status": 404, "request_id": "req-9746d1", "service": "api"}
+{"time": "2026-12-01T14:20:45Z", "level": "info", "msg": "GET /healthz 200 in 79ms", "route": "/healthz", "status": 200, "request_id": "req-753ed6", "service": "api"}
+2026-12-01 14:20:51,231 INFO [worker-3] job 284 finished in 6s
+2026-12-01 14:21:00,075 INFO [worker-3] job 550 finished in 3s
+ts=2026-12-01T14:21:02Z level=error service=payments msg="charge for order 47295 failed: upstream timeout after 3000ms" order=47295 provider=cardpay
+2026-12-01 14:21:10,291 INFO [worker-1] job 189 finished in 13s
+{"time": "2026-12-01T14:21:15Z", "level": "info", "msg": "GET /healthz 200 in 27ms", "route": "/healthz", "status": 200, "request_id": "req-4d3216", "service": "api"}
+ts=2026-12-01T14:21:17Z level=error service=payments msg="charge for order 86663 failed: upstream timeout after 3000ms" order=86663 provider=cardpay
+{"time": "2026-12-01T14:21:26Z", "level": "warn", "msg": "GET /api/orders 404 in 86ms", "route": "/api/orders", "status": 404, "request_id": "req-b82079", "service": "api"}
+ts=2026-12-01T14:21:33Z level=error service=payments msg="charge for order 14188 failed: upstream timeout after 3000ms" order=14188 provider=cardpay
+ts=2026-12-01T14:21:37Z level=error service=payments msg="charge for order 31649 failed: upstream timeout after 3000ms" order=31649 provider=cardpay
+{"time": "2026-12-01T14:21:45Z", "level": "error", "msg": "POST /api/checkout 502 in 1949ms", "route": "/api/checkout", "status": 502, "request_id": "req-78ccec", "service": "api"}
+{"time": "2026-12-01T14:21:51Z", "level": "warn", "msg": "GET /api/cart 404 in 81ms", "route": "/api/cart", "status": 404, "request_id": "req-ff77f5", "service": "api"}
+{"time": "2026-12-01T14:21:57Z", "level": "info", "msg": "GET /healthz 200 in 77ms", "route": "/healthz", "status": 200, "request_id": "req-e59204", "service": "api"}
+{"time": "2026-12-01T14:22:01Z", "level": "warn", "msg": "GET /healthz 200 in 81ms", "route": "/healthz", "status": 200, "request_id": "req-fe0168", "service": "api"}
+ts=2026-12-01T14:22:09Z level=info service=payments msg="charged order 44464" order=44464 amount=20.09 provider=cardpay
+2026-12-01 14:22:12,556 INFO [worker-3] job 682 finished in 16s
+{"time": "2026-12-01T14:22:16Z", "level": "error", "msg": "POST /api/checkout 502 in 1073ms", "route": "/api/checkout", "status": 502, "request_id": "req-a0f324", "service": "api"}
+ts=2026-12-01T14:22:22Z level=error service=payments msg="charge for order 75319 failed: upstream timeout after 3000ms" order=75319 provider=cardpay
+{"time": "2026-12-01T14:22:26Z", "level": "info", "msg": "GET /api/cart 200 in 67ms", "route": "/api/cart", "status": 200, "request_id": "req-e8b8d6", "service": "api"}
+{"time": "2026-12-01T14:22:28Z", "level": "error", "msg": "POST /api/checkout 502 in 2392ms", "route": "/api/checkout", "status": 502, "request_id": "req-6ec4db", "service": "api"}
+{"time": "2026-12-01T14:22:30Z", "level": "info", "msg": "GET /healthz 200 in 22ms", "route": "/healthz", "status": 200, "request_id": "req-e91fbb", "service": "api"}
+{"time": "2026-12-01T14:22:32Z", "level": "error", "msg": "POST /api/checkout 502 in 1479ms", "route": "/api/checkout", "status": 502, "request_id": "req-2ecf3e", "service": "api"}
+ts=2026-12-01T14:22:40Z level=error service=payments msg="charge for order 71851 failed: upstream timeout after 3000ms" order=71851 provider=cardpay
+2026-12-01 14:22:43,781 INFO [worker-3] job 796 finished in 40s
+{"time": "2026-12-01T14:22:48Z", "level": "info", "msg": "GET /api/orders 404 in 34ms", "route": "/api/orders", "status": 404, "request_id": "req-d630af", "service": "api"}
+{"time": "2026-12-01T14:22:57Z", "level": "info", "msg": "GET /api/cart 200 in 43ms", "route": "/api/cart", "status": 200, "request_id": "req-ac9148", "service": "api"}
+{"time": "2026-12-01T14:23:02Z", "level": "error", "msg": "POST /api/checkout 502 in 1139ms", "route": "/api/checkout", "status": 502, "request_id": "req-afb82d", "service": "api"}
+{"time": "2026-12-01T14:23:06Z", "level": "error", "msg": "POST /api/checkout 502 in 1773ms", "route": "/api/checkout", "status": 502, "request_id": "req-c323a2", "service": "api"}
+ts=2026-12-01T14:23:14Z level=error service=payments msg="charge for order 38231 failed: upstream timeout after 3000ms" order=38231 provider=cardpay
+{"time": "2026-12-01T14:23:19Z", "level": "info", "msg": "GET /healthz 200 in 65ms", "route": "/healthz", "status": 200, "request_id": "req-684414", "service": "api"}
+{"time": "2026-12-01T14:23:27Z", "level": "error", "msg": "POST /api/checkout 502 in 2163ms", "route": "/api/checkout", "status": 502, "request_id": "req-f1f44f", "service": "api"}
+{"time": "2026-12-01T14:23:36Z", "level": "info", "msg": "GET /api/cart 201 in 30ms", "route": "/api/cart", "status": 201, "request_id": "req-c4136c", "service": "api"}
+{"time": "2026-12-01T14:23:44Z", "level": "info", "msg": "GET /api/products 200 in 39ms", "route": "/api/products", "status": 200, "request_id": "req-09816b", "service": "api"}
+ts=2026-12-01T14:23:48Z level=error service=payments msg="charge for order 77125 failed: upstream timeout after 3000ms" order=77125 provider=cardpay
+{"time": "2026-12-01T14:23:53Z", "level": "info", "msg": "GET /api/products 200 in 23ms", "route": "/api/products", "status": 200, "request_id": "req-b82f8d", "service": "api"}
+ts=2026-12-01T14:23:57Z level=error service=payments msg="charge for order 25629 failed: upstream timeout after 3000ms" order=25629 provider=cardpay
+2026-12-01 14:24:04,875 INFO [worker-1] job 560 finished in 21s
+ts=2026-12-01T14:24:10Z level=error service=payments msg="charge for order 78065 failed: upstream timeout after 3000ms" order=78065 provider=cardpay
+{"time": "2026-12-01T14:24:16Z", "level": "info", "msg": "GET /api/cart 201 in 9ms", "route": "/api/cart", "status": 201, "request_id": "req-601dd5", "service": "api"}
+ts=2026-12-01T14:24:20Z level=error service=payments msg="charge for order 26729 failed: upstream timeout after 3000ms" order=26729 provider=cardpay
+{"time": "2026-12-01T14:24:26Z", "level": "error", "msg": "POST /api/checkout 502 in 1457ms", "route": "/api/checkout", "status": 502, "request_id": "req-855202", "service": "api"}
+ts=2026-12-01T14:24:33Z level=error service=payments msg="charge for order 97316 failed: upstream timeout after 3000ms" order=97316 provider=cardpay
+2026-12-01 14:24:38,460 INFO [worker-3] job 647 finished in 25s
+{"time": "2026-12-01T14:24:45Z", "level": "info", "msg": "GET /api/products 200 in 48ms", "route": "/api/products", "status": 200, "request_id": "req-6e777a", "service": "api"}
+{"time": "2026-12-01T14:24:49Z", "level": "info", "msg": "GET /api/orders 201 in 76ms", "route": "/api/orders", "status": 201, "request_id": "req-05d163", "service": "api"}
+ts=2026-12-01T14:24:55Z level=info service=payments msg="charged order 18769" order=18769 amount=115.71 provider=cardpay
+ts=2026-12-01T14:25:02Z level=error service=payments msg="charge for order 59045 failed: upstream timeout after 3000ms" order=59045 provider=cardpay
+{"time": "2026-12-01T14:25:08Z", "level": "error", "msg": "POST /api/checkout 502 in 1390ms", "route": "/api/checkout", "status": 502, "request_id": "req-c8edc9", "service": "api"}
+{"time": "2026-12-01T14:25:17Z", "level": "error", "msg": "POST /api/checkout 502 in 2244ms", "route": "/api/checkout", "status": 502, "request_id": "req-91b27e", "service": "api"}
+ts=2026-12-01T14:25:26Z level=error service=payments msg="charge for order 39049 failed: upstream timeout after 3000ms" order=39049 provider=cardpay
+{"time": "2026-12-01T14:25:34Z", "level": "warn", "msg": "GET /api/cart 200 in 89ms", "route": "/api/cart", "status": 200, "request_id": "req-7ac831", "service": "api"}
+ts=2026-12-01T14:25:37Z level=info service=payments msg="charged order 65352" order=65352 amount=249.74 provider=cardpay
+ts=2026-12-01T14:25:43Z level=error service=payments msg="charge for order 82507 failed: upstream timeout after 3000ms" order=82507 provider=cardpay
+2026-12-01 14:25:45,931 WARN [worker-2] retry 2 for job 223
+{"time": "2026-12-01T14:25:51Z", "level": "error", "msg": "POST /api/checkout 502 in 2128ms", "route": "/api/checkout", "status": 502, "request_id": "req-f018cd", "service": "api"}
+2026-12-01 14:25:58,036 INFO [worker-1] job 174 finished in 24s
+{"time": "2026-12-01T14:26:04Z", "level": "info", "msg": "GET /api/cart 201 in 53ms", "route": "/api/cart", "status": 201, "request_id": "req-aed11d", "service": "api"}
+{"time": "2026-12-01T14:26:11Z", "level": "warn", "msg": "GET /api/cart 200 in 84ms", "route": "/api/cart", "status": 200, "request_id": "req-186922", "service": "api"}
+ts=2026-12-01T14:26:19Z level=info service=payments msg="charged order 18339" order=18339 amount=146.08 provider=cardpay
+2026-12-01 14:26:28,039 INFO [worker-2] job 491 finished in 33s
+{"time": "2026-12-01T14:26:34Z", "level": "info", "msg": "GET /api/products 201 in 6ms", "route": "/api/products", "status": 201, "request_id": "req-4cb9f6", "service": "api"}
+{"time": "2026-12-01T14:26:39Z", "level": "info", "msg": "GET /api/products 200 in 34ms", "route": "/api/products", "status": 200, "request_id": "req-0079d1", "service": "api"}
+{"time": "2026-12-01T14:26:47Z", "level": "warn", "msg": "GET /healthz 201 in 87ms", "route": "/healthz", "status": 201, "request_id": "req-28783d", "service": "api"}
+{"time": "2026-12-01T14:26:54Z", "level": "info", "msg": "GET /api/orders 200 in 44ms", "route": "/api/orders", "status": 200, "request_id": "req-6a7a91", "service": "api"}
+ts=2026-12-01T14:27:02Z level=info service=payments msg="charged order 35191" order=35191 amount=87.20 provider=cardpay
+ts=2026-12-01T14:27:09Z level=info service=payments msg="charged order 74311" order=74311 amount=293.37 provider=cardpay
+{"time": "2026-12-01T14:27:16Z", "level": "info", "msg": "GET /api/products 404 in 67ms", "route": "/api/products", "status": 404, "request_id": "req-795bf3", "service": "api"}
+{"time": "2026-12-01T14:27:21Z", "level": "info", "msg": "GET /api/cart 404 in 20ms", "route": "/api/cart", "status": 404, "request_id": "req-20608e", "service": "api"}
+2026-12-01 14:27:24,115 INFO [worker-2] job 821 finished in 33s
+{"time": "2026-12-01T14:27:33Z", "level": "info", "msg": "GET /healthz 201 in 65ms", "route": "/healthz", "status": 201, "request_id": "req-1b5cb2", "service": "api"}
+{"time": "2026-12-01T14:27:40Z", "level": "info", "msg": "GET /healthz 201 in 36ms", "route": "/healthz", "status": 201, "request_id": "req-80ee0a", "service": "api"}
+ts=2026-12-01T14:27:47Z level=info service=payments msg="charged order 52842" order=52842 amount=98.42 provider=cardpay
+2026-12-01 14:27:52,581 INFO [worker-1] job 948 finished in 9s
+2026-12-01 14:27:58,385 INFO [worker-1] job 228 finished in 19s
+ts=2026-12-01T14:28:03Z level=info service=payments msg="charged order 11797" order=11797 amount=246.74 provider=cardpay
+{"time": "2026-12-01T14:28:07Z", "level": "info", "msg": "GET /api/products 201 in 36ms", "route": "/api/products", "status": 201, "request_id": "req-cb1e8f", "service": "api"}
+2026-12-01 14:28:15,161 INFO [worker-1] job 242 finished in 8s
+{"time": "2026-12-01T14:28:17Z", "level": "info", "msg": "GET /api/products 404 in 19ms", "route": "/api/products", "status": 404, "request_id": "req-cf247d", "service": "api"}
+2026-12-01 14:28:24,876 INFO [worker-3] job 952 finished in 24s
+{"time": "2026-12-01T14:28:27Z", "level": "info", "msg": "GET /api/products 200 in 54ms", "route": "/api/products", "status": 200, "request_id": "req-d0fdc4", "service": "api"}
+2026-12-01 14:28:31,710 INFO [worker-3] job 498 finished in 19s
+{"time": "2026-12-01T14:28:35Z", "level": "info", "msg": "GET /api/orders 404 in 36ms", "route": "/api/orders", "status": 404, "request_id": "req-f9fe31", "service": "api"}
+{"time": "2026-12-01T14:28:43Z", "level": "info", "msg": "GET /api/products 200 in 38ms", "route": "/api/products", "status": 200, "request_id": "req-498af3", "service": "api"}
+ts=2026-12-01T14:28:49Z level=info service=payments msg="charged order 45915" order=45915 amount=169.29 provider=cardpay
+{"time": "2026-12-01T14:28:52Z", "level": "info", "msg": "GET /api/products 404 in 37ms", "route": "/api/products", "status": 404, "request_id": "req-1a3ae3", "service": "api"}
+{"time": "2026-12-01T14:28:56Z", "level": "info", "msg": "GET /api/products 200 in 4ms", "route": "/api/products", "status": 200, "request_id": "req-5d7034", "service": "api"}
+{"time": "2026-12-01T14:29:03Z", "level": "info", "msg": "GET /api/cart 201 in 65ms", "route": "/api/cart", "status": 201, "request_id": "req-1071a6", "service": "api"}
+{"time": "2026-12-01T14:29:11Z", "level": "info", "msg": "GET /healthz 201 in 75ms", "route": "/healthz", "status": 201, "request_id": "req-1d838a", "service": "api"}
+ts=2026-12-01T14:29:16Z level=info service=payments msg="charged order 96099" order=96099 amount=323.32 provider=cardpay
+{"time": "2026-12-01T14:29:22Z", "level": "info", "msg": "GET /api/products 200 in 60ms", "route": "/api/products", "status": 200, "request_id": "req-180f1b", "service": "api"}
+2026-12-01 14:29:26,121 INFO [worker-3] job 272 finished in 18s
+{"time": "2026-12-01T14:29:33Z", "level": "info", "msg": "GET /healthz 200 in 12ms", "route": "/healthz", "status": 200, "request_id": "req-ee829e", "service": "api"}
+2026-12-01 14:29:35,011 INFO [worker-2] job 165 finished in 17s
+ts=2026-12-01T14:29:40Z level=info service=payments msg="charged order 74879" order=74879 amount=209.39 provider=cardpay
+2026-12-01 14:29:43,860 INFO [worker-2] job 593 finished in 17s
+{"time": "2026-12-01T14:29:45Z", "level": "info", "msg": "GET /api/cart 200 in 45ms", "route": "/api/cart", "status": 200, "request_id": "req-c6dc5e", "service": "api"}
+ts=2026-12-01T14:29:52Z level=info service=payments msg="charged order 46284" order=46284 amount=191.80 provider=cardpay
+{"time": "2026-12-01T14:30:01Z", "level": "warn", "msg": "GET /api/products 200 in 87ms", "route": "/api/products", "status": 200, "request_id": "req-a4ac1a", "service": "api"}
+{"time": "2026-12-01T14:30:04Z", "level": "info", "msg": "GET /api/cart 200 in 31ms", "route": "/api/cart", "status": 200, "request_id": "req-1804d4", "service": "api"}
+ts=2026-12-01T14:30:08Z level=info service=payments msg="charged order 99157" order=99157 amount=110.22 provider=cardpay
+{"time": "2026-12-01T14:30:15Z", "level": "info", "msg": "GET /api/cart 200 in 48ms", "route": "/api/cart", "status": 200, "request_id": "req-5d5c1e", "service": "api"}
+{"time": "2026-12-01T14:30:23Z", "level": "info", "msg": "POST /api/checkout 404 in 10ms", "route": "/api/checkout", "status": 404, "request_id": "req-ce8443", "service": "api"}
+{"time": "2026-12-01T14:30:26Z", "level": "info", "msg": "GET /healthz 200 in 6ms", "route": "/healthz", "status": 200, "request_id": "req-596046", "service": "api"}
+{"time": "2026-12-01T14:30:33Z", "level": "info", "msg": "GET /healthz 200 in 78ms", "route": "/healthz", "status": 200, "request_id": "req-a49fad", "service": "api"}
+{"time": "2026-12-01T14:30:41Z", "level": "info", "msg": "GET /api/cart 201 in 56ms", "route": "/api/cart", "status": 201, "request_id": "req-5b0a32", "service": "api"}
+{"time": "2026-12-01T14:30:47Z", "level": "info", "msg": "POST /api/checkout 200 in 27ms", "route": "/api/checkout", "status": 200, "request_id": "req-b6e11e", "service": "api"}
+{"time": "2026-12-01T14:30:49Z", "level": "info", "msg": "POST /api/checkout 200 in 31ms", "route": "/api/checkout", "status": 200, "request_id": "req-b06de9", "service": "api"}
+2026-12-01 14:30:58,516 INFO [worker-2] job 743 finished in 8s
+2026-12-01 14:31:01,464 INFO [worker-3] job 806 finished in 30s
+2026-12-01 14:31:09,384 INFO [worker-1] job 613 finished in 37s
+ts=2026-12-01T14:31:11Z level=info service=payments msg="charged order 14221" order=14221 amount=275.80 provider=cardpay
+{"time": "2026-12-01T14:31:20Z", "level": "info", "msg": "GET /healthz 200 in 80ms", "route": "/healthz", "status": 200, "request_id": "req-1bf4af", "service": "api"}
+{"time": "2026-12-01T14:31:27Z", "level": "info", "msg": "POST /api/checkout 200 in 36ms", "route": "/api/checkout", "status": 200, "request_id": "req-a03cdd", "service": "api"}
+ts=2026-12-01T14:31:32Z level=info service=payments msg="charged order 82311" order=82311 amount=210.06 provider=cardpay
+ts=2026-12-01T14:31:36Z level=info service=payments msg="charged order 74366" order=74366 amount=61.29 provider=cardpay
+2026-12-01 14:31:40,849 WARN [worker-1] retry 1 for job 764
+2026-12-01 14:31:46,890 WARN [worker-1] retry 2 for job 166
+ts=2026-12-01T14:31:52Z level=info service=payments msg="charged order 55714" order=55714 amount=237.26 provider=cardpay
+2026-12-01 14:31:54,286 INFO [worker-2] job 300 finished in 16s
+{"time": "2026-12-01T14:31:57Z", "level": "info", "msg": "POST /api/checkout 201 in 34ms", "route": "/api/checkout", "status": 201, "request_id": "req-24f227", "service": "api"}
+2026-12-01 14:32:06,996 INFO [worker-3] job 889 finished in 10s
+{"time": "2026-12-01T14:32:13Z", "level": "info", "msg": "GET /api/products 200 in 48ms", "route": "/api/products", "status": 200, "request_id": "req-706d9c", "service": "api"}
+{"time": "2026-12-01T14:32:19Z", "level": "info", "msg": "GET /api/cart 404 in 53ms", "route": "/api/cart", "status": 404, "request_id": "req-0ff3bb", "service": "api"}
+2026-12-01 14:32:28,664 INFO [worker-1] job 173 finished in 21s
+ts=2026-12-01T14:32:33Z level=info service=payments msg="charged order 66461" order=66461 amount=198.01 provider=cardpay
+ts=2026-12-01T14:32:40Z level=info service=payments msg="charged order 92537" order=92537 amount=147.84 provider=cardpay
+ts=2026-12-01T14:32:45Z level=info service=payments msg="charged order 33681" order=33681 amount=397.16 provider=cardpay
+ts=2026-12-01T14:32:49Z level=info service=payments msg="charged order 71140" order=71140 amount=26.16 provider=cardpay
+{"time": "2026-12-01T14:32:55Z", "level": "warn", "msg": "GET /api/products 404 in 83ms", "route": "/api/products", "status": 404, "request_id": "req-b70f44", "service": "api"}
+{"time": "2026-12-01T14:33:01Z", "level": "info", "msg": "GET /api/orders 200 in 50ms", "route": "/api/orders", "status": 200, "request_id": "req-9edb82", "service": "api"}
+{"time": "2026-12-01T14:33:09Z", "level": "info", "msg": "GET /api/orders 200 in 58ms", "route": "/api/orders", "status": 200, "request_id": "req-bfcd87", "service": "api"}
+{"time": "2026-12-01T14:33:17Z", "level": "info", "msg": "GET /api/cart 404 in 19ms", "route": "/api/cart", "status": 404, "request_id": "req-30ab62", "service": "api"}
+ts=2026-12-01T14:33:24Z level=info service=payments msg="charged order 64770" order=64770 amount=125.63 provider=cardpay
+{"time": "2026-12-01T14:33:27Z", "level": "warn", "msg": "GET /api/products 200 in 90ms", "route": "/api/products", "status": 200, "request_id": "req-e8ec6e", "service": "api"}
+2026-12-01 14:33:32,761 INFO [worker-1] job 496 finished in 15s
+ts=2026-12-01T14:33:41Z level=info service=payments msg="charged order 58111" order=58111 amount=219.42 provider=cardpay
+ts=2026-12-01T14:33:47Z level=info service=payments msg="charged order 96310" order=96310 amount=142.37 provider=cardpay
+ts=2026-12-01T14:33:49Z level=info service=payments msg="charged order 42075" order=42075 amount=12.52 provider=cardpay
+{"time": "2026-12-01T14:33:56Z", "level": "info", "msg": "GET /api/products 201 in 57ms", "route": "/api/products", "status": 201, "request_id": "req-8e8024", "service": "api"}
+{"time": "2026-12-01T14:34:03Z", "level": "info", "msg": "GET /healthz 200 in 73ms", "route": "/healthz", "status": 200, "request_id": "req-32e854", "service": "api"}
+2026-12-01 14:34:12,016 INFO [worker-2] job 190 finished in 38s
+2026-12-01 14:34:19,684 INFO [worker-1] job 935 finished in 31s
+{"time": "2026-12-01T14:34:22Z", "level": "info", "msg": "POST /api/checkout 404 in 44ms", "route": "/api/checkout", "status": 404, "request_id": "req-f59302", "service": "api"}
+2026-12-01 14:34:24,443 INFO [worker-2] job 121 finished in 35s
+2026-12-01 14:34:27,671 INFO [worker-2] job 168 finished in 14s
+{"time": "2026-12-01T14:34:32Z", "level": "info", "msg": "GET /api/cart 404 in 54ms", "route": "/api/cart", "status": 404, "request_id": "req-311c0b", "service": "api"}
+{"time": "2026-12-01T14:34:35Z", "level": "warn", "msg": "GET /healthz 200 in 88ms", "route": "/healthz", "status": 200, "request_id": "req-f2902e", "service": "api"}
+{"time": "2026-12-01T14:34:38Z", "level": "info", "msg": "GET /api/cart 200 in 51ms", "route": "/api/cart", "status": 200, "request_id": "req-bb7c2c", "service": "api"}
+{"time": "2026-12-01T14:34:40Z", "level": "info", "msg": "POST /api/checkout 404 in 75ms", "route": "/api/checkout", "status": 404, "request_id": "req-38f270", "service": "api"}
+{"time": "2026-12-01T14:34:43Z", "level": "info", "msg": "GET /healthz 404 in 19ms", "route": "/healthz", "status": 404, "request_id": "req-22aeb2", "service": "api"}
+{"time": "2026-12-01T14:34:48Z", "level": "info", "msg": "GET /api/orders 404 in 69ms", "route": "/api/orders", "status": 404, "request_id": "req-9dee92", "service": "api"}
+{"time": "2026-12-01T14:34:54Z", "level": "info", "msg": "GET /api/cart 200 in 79ms", "route": "/api/cart", "status": 200, "request_id": "req-d3edab", "service": "api"}
+{"time": "2026-12-01T14:35:03Z", "level": "info", "msg": "GET /api/cart 404 in 61ms", "route": "/api/cart", "status": 404, "request_id": "req-5723c0", "service": "api"}
+{"time": "2026-12-01T14:35:06Z", "level": "info", "msg": "GET /api/orders 404 in 23ms", "route": "/api/orders", "status": 404, "request_id": "req-49b4f0", "service": "api"}
+{"time": "2026-12-01T14:35:10Z", "level": "info", "msg": "GET /healthz 200 in 56ms", "route": "/healthz", "status": 200, "request_id": "req-057b65", "service": "api"}
+{"time": "2026-12-01T14:35:15Z", "level": "info", "msg": "GET /api/orders 201 in 24ms", "route": "/api/orders", "status": 201, "request_id": "req-9698c3", "service": "api"}
+{"time": "2026-12-01T14:35:17Z", "level": "info", "msg": "POST /api/checkout 200 in 73ms", "route": "/api/checkout", "status": 200, "request_id": "req-17975e", "service": "api"}
+{"time": "2026-12-01T14:35:25Z", "level": "info", "msg": "GET /api/orders 200 in 37ms", "route": "/api/orders", "status": 200, "request_id": "req-39370b", "service": "api"}
+{"time": "2026-12-01T14:35:33Z", "level": "warn", "msg": "POST /api/checkout 200 in 87ms", "route": "/api/checkout", "status": 200, "request_id": "req-4698b8", "service": "api"}
+{"time": "2026-12-01T14:35:36Z", "level": "info", "msg": "GET /api/products 200 in 80ms", "route": "/api/products", "status": 200, "request_id": "req-843d78", "service": "api"}
+{"time": "2026-12-01T14:35:41Z", "level": "info", "msg": "POST /api/checkout 201 in 53ms", "route": "/api/checkout", "status": 201, "request_id": "req-b78a95", "service": "api"}
+{"time": "2026-12-01T14:35:49Z", "level": "info", "msg": "GET /api/orders 200 in 43ms", "route": "/api/orders", "status": 200, "request_id": "req-1f9be8", "service": "api"}
+ts=2026-12-01T14:35:53Z level=info service=payments msg="charged order 81767" order=81767 amount=170.51 provider=cardpay
+ts=2026-12-01T14:35:58Z level=info service=payments msg="charged order 58749" order=58749 amount=21.40 provider=cardpay
+{"time": "2026-12-01T14:36:05Z", "level": "info", "msg": "GET /api/cart 404 in 71ms", "route": "/api/cart", "status": 404, "request_id": "req-f98d16", "service": "api"}
+{"time": "2026-12-01T14:36:07Z", "level": "info", "msg": "GET /healthz 200 in 4ms", "route": "/healthz", "status": 200, "request_id": "req-b6e590", "service": "api"}
+{"time": "2026-12-01T14:36:12Z", "level": "info", "msg": "GET /healthz 200 in 42ms", "route": "/healthz", "status": 200, "request_id": "req-6b6a33", "service": "api"}
+{"time": "2026-12-01T14:36:14Z", "level": "info", "msg": "POST /api/checkout 200 in 70ms", "route": "/api/checkout", "status": 200, "request_id": "req-b07975", "service": "api"}
+2026-12-01 14:36:16,603 INFO [worker-2] job 318 finished in 28s
+{"time": "2026-12-01T14:36:23Z", "level": "info", "msg": "GET /api/products 404 in 16ms", "route": "/api/products", "status": 404, "request_id": "req-2bc1ca", "service": "api"}
+2026-12-01 14:36:31,336 WARN [worker-2] retry 1 for job 951
+ts=2026-12-01T14:36:35Z level=info service=payments msg="charged order 94183" order=94183 amount=149.07 provider=cardpay
+{"time": "2026-12-01T14:36:44Z", "level": "info", "msg": "GET /healthz 200 in 74ms", "route": "/healthz", "status": 200, "request_id": "req-46ea19", "service": "api"}
+ts=2026-12-01T14:36:51Z level=info service=payments msg="charged order 12928" order=12928 amount=320.87 provider=cardpay
+ts=2026-12-01T14:36:56Z level=info service=payments msg="charged order 10731" order=10731 amount=382.61 provider=cardpay
+{"time": "2026-12-01T14:37:04Z", "level": "info", "msg": "GET /api/orders 200 in 14ms", "route": "/api/orders", "status": 200, "request_id": "req-e18bd1", "service": "api"}
+{"time": "2026-12-01T14:37:08Z", "level": "info", "msg": "POST /api/checkout 201 in 19ms", "route": "/api/checkout", "status": 201, "request_id": "req-e3d729", "service": "api"}
+2026-12-01 14:37:15,855 WARN [worker-1] retry 2 for job 845
+ts=2026-12-01T14:37:18Z level=info service=payments msg="charged order 62057" order=62057 amount=163.88 provider=cardpay
+2026-12-01 14:37:21,424 INFO [worker-1] job 316 finished in 9s
+{"time": "2026-12-01T14:37:24Z", "level": "info", "msg": "GET /api/products 201 in 56ms", "route": "/api/products", "status": 201, "request_id": "req-1010af", "service": "api"}
+2026-12-01 14:37:32,719 INFO [worker-3] job 305 finished in 32s
+ts=2026-12-01T14:37:40Z level=info service=payments msg="charged order 60855" order=60855 amount=266.99 provider=cardpay
+{"time": "2026-12-01T14:37:49Z", "level": "info", "msg": "GET /api/cart 404 in 45ms", "route": "/api/cart", "status": 404, "request_id": "req-677cde", "service": "api"}
+{"time": "2026-12-01T14:37:51Z", "level": "info", "msg": "GET /api/cart 200 in 52ms", "route": "/api/cart", "status": 200, "request_id": "req-c6f0cc", "service": "api"}
+ts=2026-12-01T14:38:00Z level=info service=payments msg="charged order 70591" order=70591 amount=188.98 provider=cardpay
+{"time": "2026-12-01T14:38:04Z", "level": "info", "msg": "POST /api/checkout 200 in 15ms", "route": "/api/checkout", "status": 200, "request_id": "req-faa0e1", "service": "api"}
+ts=2026-12-01T14:38:09Z level=info service=payments msg="charged order 55990" order=55990 amount=378.52 provider=cardpay
+{"time": "2026-12-01T14:38:11Z", "level": "info", "msg": "GET /api/orders 200 in 52ms", "route": "/api/orders", "status": 200, "request_id": "req-7c8897", "service": "api"}
+{"time": "2026-12-01T14:38:16Z", "level": "info", "msg": "GET /healthz 200 in 75ms", "route": "/healthz", "status": 200, "request_id": "req-5c0372", "service": "api"}
+2026-12-01 14:38:24,498 WARN [worker-2] retry 1 for job 566
+ts=2026-12-01T14:38:27Z level=info service=payments msg="charged order 75617" order=75617 amount=81.04 provider=cardpay
+ts=2026-12-01T14:38:34Z level=info service=payments msg="charged order 82286" order=82286 amount=255.42 provider=cardpay
+{"time": "2026-12-01T14:38:43Z", "level": "info", "msg": "GET /api/products 200 in 16ms", "route": "/api/products", "status": 200, "request_id": "req-7e7e6a", "service": "api"}
+{"time": "2026-12-01T14:38:47Z", "level": "warn", "msg": "GET /api/cart 404 in 82ms", "route": "/api/cart", "status": 404, "request_id": "req-b0376c", "service": "api"}
+{"time": "2026-12-01T14:38:50Z", "level": "info", "msg": "GET /api/cart 404 in 25ms", "route": "/api/cart", "status": 404, "request_id": "req-bcc5e7", "service": "api"}
+{"time": "2026-12-01T14:38:57Z", "level": "info", "msg": "GET /api/products 404 in 37ms", "route": "/api/products", "status": 404, "request_id": "req-3889e4", "service": "api"}
+{"time": "2026-12-01T14:39:02Z", "level": "info", "msg": "GET /api/cart 404 in 36ms", "route": "/api/cart", "status": 404, "request_id": "req-9608f0", "service": "api"}
+{"time": "2026-12-01T14:39:08Z", "level": "info", "msg": "GET /api/cart 200 in 66ms", "route": "/api/cart", "status": 200, "request_id": "req-26c959", "service": "api"}
+{"time": "2026-12-01T14:39:14Z", "level": "info", "msg": "GET /api/products 404 in 23ms", "route": "/api/products", "status": 404, "request_id": "req-c781f4", "service": "api"}
+2026-12-01 14:39:18,624 WARN [worker-1] retry 3 for job 657
+ts=2026-12-01T14:39:22Z level=info service=payments msg="charged order 96501" order=96501 amount=364.75 provider=cardpay
+{"time": "2026-12-01T14:39:28Z", "level": "warn", "msg": "POST /api/checkout 200 in 87ms", "route": "/api/checkout", "status": 200, "request_id": "req-7783e3", "service": "api"}
+{"time": "2026-12-01T14:39:37Z", "level": "info", "msg": "GET /api/products 200 in 31ms", "route": "/api/products", "status": 200, "request_id": "req-8a9c35", "service": "api"}
+2026-12-01 14:39:44,112 INFO [worker-3] job 177 finished in 5s
+2026-12-01 14:39:50,984 WARN [worker-3] retry 2 for job 204
+{"time": "2026-12-01T14:39:56Z", "level": "warn", "msg": "GET /api/cart 200 in 89ms", "route": "/api/cart", "status": 200, "request_id": "req-22c0fb", "service": "api"}
+{"time": "2026-12-01T14:40:00Z", "level": "info", "msg": "GET /healthz 200 in 70ms", "route": "/healthz", "status": 200, "request_id": "req-2785d2", "service": "api"}
+ts=2026-12-01T14:40:08Z level=info service=payments msg="charged order 34192" order=34192 amount=49.67 provider=cardpay
+ts=2026-12-01T14:40:15Z level=info service=payments msg="charged order 35888" order=35888 amount=365.13 provider=cardpay
+{"time": "2026-12-01T14:40:23Z", "level": "info", "msg": "GET /api/cart 200 in 66ms", "route": "/api/cart", "status": 200, "request_id": "req-0f205d", "service": "api"}
+{"time": "2026-12-01T14:40:26Z", "level": "info", "msg": "GET /api/products 200 in 46ms", "route": "/api/products", "status": 200, "request_id": "req-7056db", "service": "api"}
+2026-12-01 14:40:32,879 INFO [worker-1] job 654 finished in 2s
+ts=2026-12-01T14:40:41Z level=info service=payments msg="charged order 99878" order=99878 amount=297.78 provider=cardpay
+2026-12-01 14:40:48,160 INFO [worker-3] job 188 finished in 3s
+{"time": "2026-12-01T14:40:51Z", "level": "info", "msg": "GET /api/products 200 in 57ms", "route": "/api/products", "status": 200, "request_id": "req-105d46", "service": "api"}
+2026-12-01 14:40:55,532 INFO [worker-3] job 804 finished in 6s
+{"time": "2026-12-01T14:40:57Z", "level": "info", "msg": "GET /api/cart 201 in 33ms", "route": "/api/cart", "status": 201, "request_id": "req-d0b448", "service": "api"}
+{"time": "2026-12-01T14:41:04Z", "level": "info", "msg": "GET /api/products 201 in 5ms", "route": "/api/products", "status": 201, "request_id": "req-7bd010", "service": "api"}
+{"time": "2026-12-01T14:41:10Z", "level": "info", "msg": "GET /api/products 404 in 46ms", "route": "/api/products", "status": 404, "request_id": "req-b42b96", "service": "api"}
+ts=2026-12-01T14:41:19Z level=info service=payments msg="charged order 64289" order=64289 amount=94.25 provider=cardpay
+{"time": "2026-12-01T14:41:23Z", "level": "info", "msg": "POST /api/checkout 201 in 32ms", "route": "/api/checkout", "status": 201, "request_id": "req-aa6fa9", "service": "api"}
+{"time": "2026-12-01T14:41:27Z", "level": "info", "msg": "GET /healthz 200 in 80ms", "route": "/healthz", "status": 200, "request_id": "req-8285f0", "service": "api"}
+{"time": "2026-12-01T14:41:29Z", "level": "info", "msg": "GET /api/cart 200 in 42ms", "route": "/api/cart", "status": 200, "request_id": "req-a8bf21", "service": "api"}
+ts=2026-12-01T14:41:34Z level=info service=payments msg="charged order 42490" order=42490 amount=281.11 provider=cardpay
+ts=2026-12-01T14:41:37Z level=info service=payments msg="charged order 76013" order=76013 amount=130.56 provider=cardpay
+{"time": "2026-12-01T14:41:42Z", "level": "info", "msg": "GET /healthz 200 in 51ms", "route": "/healthz", "status": 200, "request_id": "req-b681f9", "service": "api"}
+2026-12-01 14:41:45,138 INFO [worker-2] job 955 finished in 15s
+2026-12-01 14:41:52,928 INFO [worker-2] job 311 finished in 38s
+{"time": "2026-12-01T14:41:55Z", "level": "info", "msg": "GET /api/orders 200 in 67ms", "route": "/api/orders", "status": 200, "request_id": "req-10d890", "service": "api"}
+2026-12-01 14:42:03,146 WARN [worker-1] retry 1 for job 535
+2026-12-01 14:42:12,141 INFO [worker-2] job 426 finished in 10s
+2026-12-01 14:42:19,138 INFO [worker-1] job 297 finished in 16s
+{"time": "2026-12-01T14:42:28Z", "level": "info", "msg": "GET /api/orders 200 in 22ms", "route": "/api/orders", "status": 200, "request_id": "req-24afeb", "service": "api"}
+ts=2026-12-01T14:42:32Z level=info service=payments msg="charged order 98650" order=98650 amount=30.15 provider=cardpay
+{"time": "2026-12-01T14:42:38Z", "level": "info", "msg": "GET /healthz 200 in 39ms", "route": "/healthz", "status": 200, "request_id": "req-e289ac", "service": "api"}
+2026-12-01 14:42:44,228 WARN [worker-3] retry 2 for job 183
+{"time": "2026-12-01T14:42:48Z", "level": "info", "msg": "GET /api/products 404 in 17ms", "route": "/api/products", "status": 404, "request_id": "req-96bf67", "service": "api"}
+ts=2026-12-01T14:42:57Z level=info service=payments msg="charged order 88337" order=88337 amount=240.44 provider=cardpay
+{"time": "2026-12-01T14:43:06Z", "level": "info", "msg": "GET /api/cart 200 in 64ms", "route": "/api/cart", "status": 200, "request_id": "req-0c824d", "service": "api"}
+ts=2026-12-01T14:43:15Z level=info service=payments msg="charged order 62498" order=62498 amount=283.06 provider=cardpay
+{"time": "2026-12-01T14:43:21Z", "level": "info", "msg": "GET /api/cart 201 in 31ms", "route": "/api/cart", "status": 201, "request_id": "req-0a0a70", "service": "api"}
+{"time": "2026-12-01T14:43:23Z", "level": "warn", "msg": "POST /api/checkout 404 in 87ms", "route": "/api/checkout", "status": 404, "request_id": "req-205436", "service": "api"}
+{"time": "2026-12-01T14:43:32Z", "level": "info", "msg": "GET /api/products 200 in 25ms", "route": "/api/products", "status": 200, "request_id": "req-9bce90", "service": "api"}
+{"time": "2026-12-01T14:43:34Z", "level": "info", "msg": "GET /healthz 404 in 51ms", "route": "/healthz", "status": 404, "request_id": "req-f2243d", "service": "api"}
+ts=2026-12-01T14:43:40Z level=info service=payments msg="charged order 51563" order=51563 amount=90.45 provider=cardpay
+2026-12-01 14:43:44,426 INFO [worker-3] job 694 finished in 38s
+{"time": "2026-12-01T14:43:53Z", "level": "warn", "msg": "POST /api/checkout 200 in 90ms", "route": "/api/checkout", "status": 200, "request_id": "req-53427d", "service": "api"}
+ts=2026-12-01T14:44:02Z level=info service=payments msg="charged order 47834" order=47834 amount=396.21 provider=cardpay
+{"time": "2026-12-01T14:44:09Z", "level": "info", "msg": "GET /healthz 201 in 24ms", "route": "/healthz", "status": 201, "request_id": "req-adf219", "service": "api"}
+ts=2026-12-01T14:44:15Z level=info service=payments msg="charged order 93080" order=93080 amount=356.00 provider=cardpay
+{"time": "2026-12-01T14:44:22Z", "level": "info", "msg": "GET /api/orders 201 in 69ms", "route": "/api/orders", "status": 201, "request_id": "req-c204be", "service": "api"}
+ts=2026-12-01T14:44:24Z level=info service=payments msg="charged order 62547" order=62547 amount=142.63 provider=cardpay
+{"time": "2026-12-01T14:44:33Z", "level": "warn", "msg": "GET /api/products 201 in 85ms", "route": "/api/products", "status": 201, "request_id": "req-f6ad59", "service": "api"}
+ts=2026-12-01T14:44:35Z level=info service=payments msg="charged order 13563" order=13563 amount=148.68 provider=cardpay
+{"time": "2026-12-01T14:44:44Z", "level": "info", "msg": "GET /api/products 200 in 34ms", "route": "/api/products", "status": 200, "request_id": "req-cc1546", "service": "api"}
+{"time": "2026-12-01T14:44:46Z", "level": "info", "msg": "GET /healthz 200 in 58ms", "route": "/healthz", "status": 200, "request_id": "req-b4c887", "service": "api"}
+2026-12-01 14:44:48,155 INFO [worker-2] job 601 finished in 33s
+2026-12-01 14:44:55,706 INFO [worker-1] job 762 finished in 20s
+ts=2026-12-01T14:44:59Z level=info service=payments msg="charged order 45843" order=45843 amount=157.22 provider=cardpay
+2026-12-01 14:45:02,249 WARN [worker-3] retry 1 for job 410
+{"time": "2026-12-01T14:45:09Z", "level": "warn", "msg": "GET /healthz 201 in 86ms", "route": "/healthz", "status": 201, "request_id": "req-210634", "service": "api"}
+{"time": "2026-12-01T14:45:13Z", "level": "info", "msg": "GET /api/products 201 in 43ms", "route": "/api/products", "status": 201, "request_id": "req-822a00", "service": "api"}
+ts=2026-12-01T14:45:17Z level=info service=payments msg="charged order 44269" order=44269 amount=367.79 provider=cardpay
+ts=2026-12-01T14:45:21Z level=info service=payments msg="charged order 97703" order=97703 amount=34.55 provider=cardpay
+ts=2026-12-01T14:45:29Z level=info service=payments msg="charged order 10328" order=10328 amount=296.33 provider=cardpay
+ts=2026-12-01T14:45:38Z level=info service=payments msg="charged order 74478" order=74478 amount=120.49 provider=cardpay
+{"time": "2026-12-01T14:45:45Z", "level": "info", "msg": "GET /api/cart 201 in 33ms", "route": "/api/cart", "status": 201, "request_id": "req-7630a6", "service": "api"}
+ts=2026-12-01T14:45:48Z level=info service=payments msg="charged order 77610" order=77610 amount=225.40 provider=cardpay
+{"time": "2026-12-01T14:45:57Z", "level": "warn", "msg": "GET /api/cart 200 in 86ms", "route": "/api/cart", "status": 200, "request_id": "req-88a364", "service": "api"}
+{"time": "2026-12-01T14:46:00Z", "level": "info", "msg": "GET /api/orders 200 in 41ms", "route": "/api/orders", "status": 200, "request_id": "req-9b174f", "service": "api"}
+ts=2026-12-01T14:46:09Z level=info service=payments msg="charged order 53683" order=53683 amount=60.35 provider=cardpay
+ts=2026-12-01T14:46:14Z level=info service=payments msg="charged order 73943" order=73943 amount=38.04 provider=cardpay
+2026-12-01 14:46:17,484 INFO [worker-1] job 648 finished in 34s
+{"time": "2026-12-01T14:46:22Z", "level": "info", "msg": "GET /healthz 200 in 34ms", "route": "/healthz", "status": 200, "request_id": "req-de3c48", "service": "api"}
+{"time": "2026-12-01T14:46:29Z", "level": "info", "msg": "GET /api/products 200 in 49ms", "route": "/api/products", "status": 200, "request_id": "req-9759c7", "service": "api"}
+{"time": "2026-12-01T14:46:37Z", "level": "info", "msg": "GET /api/cart 201 in 14ms", "route": "/api/cart", "status": 201, "request_id": "req-3e704b", "service": "api"}
+{"time": "2026-12-01T14:46:45Z", "level": "warn", "msg": "POST /api/checkout 404 in 86ms", "route": "/api/checkout", "status": 404, "request_id": "req-8099c4", "service": "api"}
+2026-12-01 14:46:53,193 INFO [worker-1] job 640 finished in 4s
+{"time": "2026-12-01T14:46:57Z", "level": "info", "msg": "GET /api/products 404 in 44ms", "route": "/api/products", "status": 404, "request_id": "req-894c72", "service": "api"}
+ts=2026-12-01T14:46:59Z level=info service=payments msg="charged order 69851" order=69851 amount=36.55 provider=cardpay
+2026-12-01 14:47:02,909 INFO [worker-2] job 298 finished in 36s
+{"time": "2026-12-01T14:47:05Z", "level": "info", "msg": "POST /api/checkout 404 in 60ms", "route": "/api/checkout", "status": 404, "request_id": "req-417521", "service": "api"}
+{"time": "2026-12-01T14:47:13Z", "level": "warn", "msg": "GET /api/cart 201 in 87ms", "route": "/api/cart", "status": 201, "request_id": "req-7adba2", "service": "api"}
+{"time": "2026-12-01T14:47:21Z", "level": "info", "msg": "GET /healthz 200 in 35ms", "route": "/healthz", "status": 200, "request_id": "req-1c07d8", "service": "api"}
+{"time": "2026-12-01T14:47:30Z", "level": "info", "msg": "POST /api/checkout 200 in 54ms", "route": "/api/checkout", "status": 200, "request_id": "req-efe75e", "service": "api"}
+{"time": "2026-12-01T14:47:33Z", "level": "info", "msg": "GET /api/cart 201 in 79ms", "route": "/api/cart", "status": 201, "request_id": "req-a195f2", "service": "api"}
+{"time": "2026-12-01T14:47:36Z", "level": "info", "msg": "GET /api/orders 200 in 69ms", "route": "/api/orders", "status": 200, "request_id": "req-d22421", "service": "api"}
+2026-12-01 14:47:44,034 INFO [worker-2] job 296 finished in 18s
+{"time": "2026-12-01T14:47:53Z", "level": "info", "msg": "POST /api/checkout 200 in 61ms", "route": "/api/checkout", "status": 200, "request_id": "req-decf82", "service": "api"}
+{"time": "2026-12-01T14:48:00Z", "level": "info", "msg": "GET /api/orders 201 in 42ms", "route": "/api/orders", "status": 201, "request_id": "req-2d979f", "service": "api"}
+ts=2026-12-01T14:48:09Z level=info service=payments msg="charged order 91989" order=91989 amount=286.58 provider=cardpay
+ts=2026-12-01T14:48:17Z level=info service=payments msg="charged order 76129" order=76129 amount=210.85 provider=cardpay
+ts=2026-12-01T14:48:20Z level=info service=payments msg="charged order 48831" order=48831 amount=122.92 provider=cardpay
+{"time": "2026-12-01T14:48:29Z", "level": "info", "msg": "GET /api/products 200 in 80ms", "route": "/api/products", "status": 200, "request_id": "req-2b9553", "service": "api"}
+ts=2026-12-01T14:48:36Z level=info service=payments msg="charged order 61295" order=61295 amount=13.53 provider=cardpay
+ts=2026-12-01T14:48:43Z level=info service=payments msg="charged order 44009" order=44009 amount=51.78 provider=cardpay
+{"time": "2026-12-01T14:48:51Z", "level": "info", "msg": "POST /api/checkout 200 in 29ms", "route": "/api/checkout", "status": 200, "request_id": "req-de0509", "service": "api"}
+{"time": "2026-12-01T14:48:53Z", "level": "warn", "msg": "GET /api/orders 200 in 87ms", "route": "/api/orders", "status": 200, "request_id": "req-c85200", "service": "api"}
+ts=2026-12-01T14:48:56Z level=info service=payments msg="charged order 54520" order=54520 amount=387.46 provider=cardpay
+{"time": "2026-12-01T14:49:05Z", "level": "info", "msg": "GET /healthz 201 in 73ms", "route": "/healthz", "status": 201, "request_id": "req-507226", "service": "api"}
+{"time": "2026-12-01T14:49:07Z", "level": "info", "msg": "GET /healthz 200 in 69ms", "route": "/healthz", "status": 200, "request_id": "req-0b0481", "service": "api"}
+ts=2026-12-01T14:49:13Z level=info service=payments msg="charged order 54985" order=54985 amount=275.63 provider=cardpay
+{"time": "2026-12-01T14:49:20Z", "level": "info", "msg": "POST /api/checkout 201 in 41ms", "route": "/api/checkout", "status": 201, "request_id": "req-d70cb9", "service": "api"}
+{"time": "2026-12-01T14:49:24Z", "level": "info", "msg": "GET /api/orders 201 in 63ms", "route": "/api/orders", "status": 201, "request_id": "req-e118d7", "service": "api"}
+2026-12-01 14:49:26,777 WARN [worker-2] retry 1 for job 461
+ts=2026-12-01T14:49:32Z level=info service=payments msg="charged order 32044" order=32044 amount=358.46 provider=cardpay
+{"time": "2026-12-01T14:49:37Z", "level": "info", "msg": "GET /api/products 200 in 49ms", "route": "/api/products", "status": 200, "request_id": "req-0c5e7c", "service": "api"}
+{"time": "2026-12-01T14:49:44Z", "level": "info", "msg": "POST /api/checkout 200 in 43ms", "route": "/api/checkout", "status": 200, "request_id": "req-7fdc48", "service": "api"}
+{"time": "2026-12-01T14:49:49Z", "level": "warn", "msg": "GET /api/orders 200 in 85ms", "route": "/api/orders", "status": 200, "request_id": "req-0daf55", "service": "api"}
+{"time": "2026-12-01T14:49:54Z", "level": "info", "msg": "POST /api/checkout 200 in 78ms", "route": "/api/checkout", "status": 200, "request_id": "req-0e61d4", "service": "api"}
+2026-12-01 14:50:00,720 INFO [worker-3] job 316 finished in 21s
+2026-12-01 14:50:07,718 INFO [worker-2] job 323 finished in 29s
+ts=2026-12-01T14:50:13Z level=info service=payments msg="charged order 57073" order=57073 amount=119.70 provider=cardpay
+ts=2026-12-01T14:50:18Z level=info service=payments msg="charged order 51876" order=51876 amount=81.82 provider=cardpay
+ts=2026-12-01T14:50:25Z level=info service=payments msg="charged order 66514" order=66514 amount=94.23 provider=cardpay
+{"time": "2026-12-01T14:50:29Z", "level": "info", "msg": "GET /healthz 200 in 31ms", "route": "/healthz", "status": 200, "request_id": "req-a3132a", "service": "api"}
+{"time": "2026-12-01T14:50:34Z", "level": "info", "msg": "GET /api/orders 200 in 67ms", "route": "/api/orders", "status": 200, "request_id": "req-181e9e", "service": "api"}
+ts=2026-12-01T14:50:37Z level=info service=payments msg="charged order 99169" order=99169 amount=283.74 provider=cardpay
+{"time": "2026-12-01T14:50:39Z", "level": "info", "msg": "GET /api/orders 404 in 49ms", "route": "/api/orders", "status": 404, "request_id": "req-fbd7f2", "service": "api"}
+{"time": "2026-12-01T14:50:47Z", "level": "info", "msg": "GET /api/orders 201 in 6ms", "route": "/api/orders", "status": 201, "request_id": "req-5a5072", "service": "api"}
+{"time": "2026-12-01T14:50:53Z", "level": "info", "msg": "GET /api/cart 200 in 10ms", "route": "/api/cart", "status": 200, "request_id": "req-ef55f0", "service": "api"}
+{"time": "2026-12-01T14:50:59Z", "level": "info", "msg": "GET /api/orders 200 in 35ms", "route": "/api/orders", "status": 200, "request_id": "req-b851eb", "service": "api"}
+{"time": "2026-12-01T14:51:01Z", "level": "info", "msg": "GET /api/products 200 in 37ms", "route": "/api/products", "status": 200, "request_id": "req-07ad76", "service": "api"}
+{"time": "2026-12-01T14:51:03Z", "level": "info", "msg": "POST /api/checkout 404 in 26ms", "route": "/api/checkout", "status": 404, "request_id": "req-898f13", "service": "api"}
+{"time": "2026-12-01T14:51:07Z", "level": "warn", "msg": "GET /api/orders 201 in 90ms", "route": "/api/orders", "status": 201, "request_id": "req-613ecf", "service": "api"}
+ts=2026-12-01T14:51:13Z level=info service=payments msg="charged order 91610" order=91610 amount=342.56 provider=cardpay
+{"time": "2026-12-01T14:51:18Z", "level": "info", "msg": "POST /api/checkout 200 in 68ms", "route": "/api/checkout", "status": 200, "request_id": "req-87fc5a", "service": "api"}
+{"time": "2026-12-01T14:51:27Z", "level": "info", "msg": "GET /healthz 404 in 32ms", "route": "/healthz", "status": 404, "request_id": "req-91ee49", "service": "api"}
+{"time": "2026-12-01T14:51:29Z", "level": "warn", "msg": "POST /api/checkout 200 in 86ms", "route": "/api/checkout", "status": 200, "request_id": "req-1417da", "service": "api"}
+{"time": "2026-12-01T14:51:38Z", "level": "info", "msg": "GET /api/cart 200 in 75ms", "route": "/api/cart", "status": 200, "request_id": "req-ecf764", "service": "api"}
+ts=2026-12-01T14:51:45Z level=info service=payments msg="charged order 69588" order=69588 amount=51.50 provider=cardpay
+2026-12-01 14:51:50,076 WARN [worker-1] retry 3 for job 770
+ts=2026-12-01T14:51:57Z level=info service=payments msg="charged order 77477" order=77477 amount=289.39 provider=cardpay
+2026-12-01 14:51:59,978 WARN [worker-2] retry 1 for job 629
+2026-12-01 14:52:01,732 INFO [worker-2] job 917 finished in 8s
+ts=2026-12-01T14:52:10Z level=info service=payments msg="charged order 67083" order=67083 amount=307.97 provider=cardpay
+ts=2026-12-01T14:52:12Z level=info service=payments msg="charged order 32702" order=32702 amount=40.59 provider=cardpay
+ts=2026-12-01T14:52:17Z level=info service=payments msg="charged order 38415" order=38415 amount=233.83 provider=cardpay
+2026-12-01 14:52:24,018 WARN [worker-3] retry 3 for job 746
+ts=2026-12-01T14:52:29Z level=info service=payments msg="charged order 41820" order=41820 amount=395.39 provider=cardpay
+{"time": "2026-12-01T14:52:36Z", "level": "info", "msg": "GET /healthz 404 in 16ms", "route": "/healthz", "status": 404, "request_id": "req-5e3365", "service": "api"}
+{"time": "2026-12-01T14:52:42Z", "level": "info", "msg": "GET /api/cart 200 in 11ms", "route": "/api/cart", "status": 200, "request_id": "req-b00993", "service": "api"}
+ts=2026-12-01T14:52:44Z level=info service=payments msg="charged order 28416" order=28416 amount=108.81 provider=cardpay
+ts=2026-12-01T14:52:46Z level=info service=payments msg="charged order 72075" order=72075 amount=335.41 provider=cardpay
+2026-12-01 14:52:52,327 INFO [worker-1] job 859 finished in 40s
+2026-12-01 14:52:54,311 INFO [worker-3] job 144 finished in 17s
+ts=2026-12-01T14:53:02Z level=info service=payments msg="charged order 34283" order=34283 amount=217.63 provider=cardpay
+{"time": "2026-12-01T14:53:04Z", "level": "info", "msg": "GET /api/products 200 in 29ms", "route": "/api/products", "status": 200, "request_id": "req-2a7666", "service": "api"}
+{"time": "2026-12-01T14:53:07Z", "level": "info", "msg": "GET /api/cart 201 in 41ms", "route": "/api/cart", "status": 201, "request_id": "req-3d7ebe", "service": "api"}
+2026-12-01 14:53:15,007 WARN [worker-2] retry 2 for job 427
+{"time": "2026-12-01T14:53:23Z", "level": "info", "msg": "GET /api/products 200 in 18ms", "route": "/api/products", "status": 200, "request_id": "req-0e4c39", "service": "api"}
+2026-12-01 14:53:30,337 INFO [worker-3] job 480 finished in 38s
+{"time": "2026-12-01T14:53:34Z", "level": "warn", "msg": "GET /api/orders 201 in 88ms", "route": "/api/orders", "status": 201, "request_id": "req-7a4dc7", "service": "api"}
+{"time": "2026-12-01T14:53:43Z", "level": "info", "msg": "GET /api/orders 200 in 73ms", "route": "/api/orders", "status": 200, "request_id": "req-112106", "service": "api"}
+{"time": "2026-12-01T14:53:47Z", "level": "info", "msg": "POST /api/checkout 200 in 59ms", "route": "/api/checkout", "status": 200, "request_id": "req-c05a45", "service": "api"}
+ts=2026-12-01T14:53:51Z level=info service=payments msg="charged order 16766" order=16766 amount=184.08 provider=cardpay
+{"time": "2026-12-01T14:53:55Z", "level": "info", "msg": "GET /healthz 200 in 7ms", "route": "/healthz", "status": 200, "request_id": "req-7ba98d", "service": "api"}
+{"time": "2026-12-01T14:54:03Z", "level": "info", "msg": "GET /api/orders 200 in 47ms", "route": "/api/orders", "status": 200, "request_id": "req-1322f4", "service": "api"}
+{"time": "2026-12-01T14:54:06Z", "level": "info", "msg": "GET /api/cart 200 in 61ms", "route": "/api/cart", "status": 200, "request_id": "req-396c28", "service": "api"}
+{"time": "2026-12-01T14:54:14Z", "level": "info", "msg": "GET /healthz 200 in 13ms", "route": "/healthz", "status": 200, "request_id": "req-5657e3", "service": "api"}
+{"time": "2026-12-01T14:54:22Z", "level": "info", "msg": "POST /api/checkout 404 in 69ms", "route": "/api/checkout", "status": 404, "request_id": "req-315a67", "service": "api"}
+{"time": "2026-12-01T14:54:30Z", "level": "warn", "msg": "GET /api/products 200 in 82ms", "route": "/api/products", "status": 200, "request_id": "req-0e6302", "service": "api"}
+2026-12-01 14:54:35,909 INFO [worker-2] job 109 finished in 26s
+ts=2026-12-01T14:54:41Z level=info service=payments msg="charged order 97122" order=97122 amount=72.20 provider=cardpay
+2026-12-01 14:54:49,110 INFO [worker-3] job 481 finished in 3s
+{"time": "2026-12-01T14:54:55Z", "level": "info", "msg": "GET /api/products 200 in 16ms", "route": "/api/products", "status": 200, "request_id": "req-5f14da", "service": "api"}
+2026-12-01 14:55:03,115 INFO [worker-2] job 449 finished in 8s
+2026-12-01 14:55:11,619 INFO [worker-3] job 470 finished in 37s
+2026-12-01 14:55:17,671 INFO [worker-2] job 959 finished in 37s
+{"time": "2026-12-01T14:55:21Z", "level": "info", "msg": "POST /api/checkout 404 in 15ms", "route": "/api/checkout", "status": 404, "request_id": "req-43639b", "service": "api"}
+{"time": "2026-12-01T14:55:23Z", "level": "info", "msg": "GET /healthz 200 in 30ms", "route": "/healthz", "status": 200, "request_id": "req-a549af", "service": "api"}
+{"time": "2026-12-01T14:55:31Z", "level": "info", "msg": "POST /api/checkout 200 in 37ms", "route": "/api/checkout", "status": 200, "request_id": "req-5fc269", "service": "api"}
+ts=2026-12-01T14:55:38Z level=info service=payments msg="charged order 89376" order=89376 amount=102.69 provider=cardpay
+{"time": "2026-12-01T14:55:44Z", "level": "info", "msg": "GET /healthz 404 in 47ms", "route": "/healthz", "status": 404, "request_id": "req-008f75", "service": "api"}
+{"time": "2026-12-01T14:55:47Z", "level": "warn", "msg": "GET /api/orders 200 in 86ms", "route": "/api/orders", "status": 200, "request_id": "req-8ce85c", "service": "api"}
+2026-12-01 14:55:56,066 INFO [worker-1] job 752 finished in 15s
+{"time": "2026-12-01T14:56:05Z", "level": "warn", "msg": "POST /api/checkout 201 in 90ms", "route": "/api/checkout", "status": 201, "request_id": "req-d78603", "service": "api"}
+{"time": "2026-12-01T14:56:11Z", "level": "info", "msg": "POST /api/checkout 200 in 44ms", "route": "/api/checkout", "status": 200, "request_id": "req-ed0b73", "service": "api"}
+2026-12-01 14:56:15,128 INFO [worker-1] job 771 finished in 11s
+{"time": "2026-12-01T14:56:17Z", "level": "info", "msg": "GET /api/cart 404 in 28ms", "route": "/api/cart", "status": 404, "request_id": "req-b7acd5", "service": "api"}
+{"time": "2026-12-01T14:56:19Z", "level": "info", "msg": "GET /api/orders 200 in 62ms", "route": "/api/orders", "status": 200, "request_id": "req-8327ca", "service": "api"}
+ts=2026-12-01T14:56:25Z level=info service=payments msg="charged order 58779" order=58779 amount=62.07 provider=cardpay
+{"time": "2026-12-01T14:56:27Z", "level": "info", "msg": "GET /api/orders 200 in 79ms", "route": "/api/orders", "status": 200, "request_id": "req-52bfe0", "service": "api"}
+{"time": "2026-12-01T14:56:30Z", "level": "info", "msg": "GET /api/products 200 in 15ms", "route": "/api/products", "status": 200, "request_id": "req-b055a9", "service": "api"}
+{"time": "2026-12-01T14:56:33Z", "level": "info", "msg": "GET /api/products 201 in 74ms", "route": "/api/products", "status": 201, "request_id": "req-7b4abd", "service": "api"}
+ts=2026-12-01T14:56:35Z level=info service=payments msg="charged order 52820" order=52820 amount=151.56 provider=cardpay
+ts=2026-12-01T14:56:41Z level=info service=payments msg="charged order 71395" order=71395 amount=113.01 provider=cardpay
+{"time": "2026-12-01T14:56:50Z", "level": "info", "msg": "GET /api/products 201 in 80ms", "route": "/api/products", "status": 201, "request_id": "req-504a0f", "service": "api"}
+{"time": "2026-12-01T14:56:56Z", "level": "warn", "msg": "GET /api/cart 200 in 81ms", "route": "/api/cart", "status": 200, "request_id": "req-bb1131", "service": "api"}
+2026-12-01 14:56:59,297 WARN [worker-3] retry 3 for job 911
+2026-12-01 14:57:07,495 INFO [worker-3] job 503 finished in 31s
+{"time": "2026-12-01T14:57:14Z", "level": "info", "msg": "GET /api/orders 200 in 55ms", "route": "/api/orders", "status": 200, "request_id": "req-28abaa", "service": "api"}
+{"time": "2026-12-01T14:57:18Z", "level": "info", "msg": "GET /healthz 201 in 16ms", "route": "/healthz", "status": 201, "request_id": "req-75e35a", "service": "api"}
+{"time": "2026-12-01T14:57:22Z", "level": "info", "msg": "GET /api/products 200 in 51ms", "route": "/api/products", "status": 200, "request_id": "req-c483c8", "service": "api"}
+ts=2026-12-01T14:57:27Z level=info service=payments msg="charged order 10425" order=10425 amount=91.61 provider=cardpay
+{"time": "2026-12-01T14:57:31Z", "level": "info", "msg": "GET /api/cart 200 in 12ms", "route": "/api/cart", "status": 200, "request_id": "req-4f3f6d", "service": "api"}
+{"time": "2026-12-01T14:57:36Z", "level": "info", "msg": "GET /api/cart 404 in 10ms", "route": "/api/cart", "status": 404, "request_id": "req-9006a8", "service": "api"}
+{"time": "2026-12-01T14:57:38Z", "level": "info", "msg": "GET /api/cart 201 in 13ms", "route": "/api/cart", "status": 201, "request_id": "req-37e0e2", "service": "api"}
+2026-12-01 14:57:40,411 INFO [worker-2] job 440 finished in 14s
+2026-12-01 14:57:42,506 INFO [worker-2] job 282 finished in 27s
+ts=2026-12-01T14:57:47Z level=info service=payments msg="charged order 19635" order=19635 amount=219.20 provider=cardpay
+ts=2026-12-01T14:57:56Z level=info service=payments msg="charged order 51990" order=51990 amount=35.92 provider=cardpay
+2026-12-01 14:58:04,836 INFO [worker-1] job 913 finished in 9s
+{"time": "2026-12-01T14:58:10Z", "level": "info", "msg": "GET /healthz 404 in 44ms", "route": "/healthz", "status": 404, "request_id": "req-563d80", "service": "api"}
+ts=2026-12-01T14:58:16Z level=info service=payments msg="charged order 54133" order=54133 amount=350.53 provider=cardpay
+{"time": "2026-12-01T14:58:21Z", "level": "info", "msg": "GET /api/orders 404 in 16ms", "route": "/api/orders", "status": 404, "request_id": "req-7651f8", "service": "api"}
+{"time": "2026-12-01T14:58:25Z", "level": "warn", "msg": "POST /api/checkout 201 in 86ms", "route": "/api/checkout", "status": 201, "request_id": "req-f8c0e4", "service": "api"}
+{"time": "2026-12-01T14:58:32Z", "level": "info", "msg": "GET /api/orders 200 in 32ms", "route": "/api/orders", "status": 200, "request_id": "req-7ee3d0", "service": "api"}
+{"time": "2026-12-01T14:58:36Z", "level": "info", "msg": "GET /healthz 404 in 70ms", "route": "/healthz", "status": 404, "request_id": "req-dd56b6", "service": "api"}
+{"time": "2026-12-01T14:58:44Z", "level": "info", "msg": "GET /api/products 201 in 50ms", "route": "/api/products", "status": 201, "request_id": "req-3f233f", "service": "api"}
+{"time": "2026-12-01T14:58:50Z", "level": "info", "msg": "GET /api/products 404 in 38ms", "route": "/api/products", "status": 404, "request_id": "req-4ec866", "service": "api"}
+{"time": "2026-12-01T14:58:56Z", "level": "info", "msg": "GET /api/orders 200 in 53ms", "route": "/api/orders", "status": 200, "request_id": "req-a17825", "service": "api"}
+2026-12-01 14:58:59,605 INFO [worker-2] job 277 finished in 8s
+2026-12-01 14:59:03,085 INFO [worker-3] job 643 finished in 32s
+{"time": "2026-12-01T14:59:08Z", "level": "info", "msg": "GET /api/orders 200 in 64ms", "route": "/api/orders", "status": 200, "request_id": "req-673f2c", "service": "api"}
+2026-12-01 14:59:14,312 INFO [worker-2] job 925 finished in 2s
+ts=2026-12-01T14:59:19Z level=info service=payments msg="charged order 52745" order=52745 amount=259.24 provider=cardpay
+{"time": "2026-12-01T14:59:21Z", "level": "warn", "msg": "GET /api/orders 200 in 81ms", "route": "/api/orders", "status": 200, "request_id": "req-07be9a", "service": "api"}
+{"time": "2026-12-01T14:59:26Z", "level": "info", "msg": "GET /healthz 201 in 44ms", "route": "/healthz", "status": 201, "request_id": "req-a320a2", "service": "api"}
+ts=2026-12-01T14:59:28Z level=info service=payments msg="charged order 67452" order=67452 amount=186.33 provider=cardpay
+{"time": "2026-12-01T14:59:32Z", "level": "info", "msg": "GET /healthz 200 in 20ms", "route": "/healthz", "status": 200, "request_id": "req-aeff1c", "service": "api"}
+{"time": "2026-12-01T14:59:35Z", "level": "info", "msg": "GET /api/orders 404 in 15ms", "route": "/api/orders", "status": 404, "request_id": "req-5b82fc", "service": "api"}
+ts=2026-12-01T14:59:43Z level=info service=payments msg="charged order 49215" order=49215 amount=167.73 provider=cardpay
+2026-12-01 14:59:49,661 WARN [worker-2] retry 1 for job 180
+ts=2026-12-01T14:59:56Z level=info service=payments msg="charged order 30709" order=30709 amount=270.67 provider=cardpay
+2026-12-01 15:00:04,917 INFO [worker-3] job 862 finished in 37s

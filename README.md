@@ -8,6 +8,12 @@ Logsift is a fast command-line tool for searching and summarising logs. It reads
 
 [![CI](https://github.com/csjony/logsift/actions/workflows/ci.yml/badge.svg)](https://github.com/csjony/logsift/actions/workflows/ci.yml)
 
+## Live demo
+
+**[Try Logsift in your browser](https://csjony.github.io/logsift/)**: the same Rust parser, filters and summary, compiled to WebAssembly. It opens with an hour of sample shop logs that hide a payment outage; your own files stay on your machine.
+
+[![Logsift demo: errors in an hour of shop logs](https://csjony.github.io/logsift/shots/errors.png)](https://csjony.github.io/logsift/)
+
 ## Examples
 
 ```console
@@ -87,6 +93,14 @@ cargo bench
 ```
 
 CI runs formatting, clippy, tests on Linux, macOS and Windows, checks the minimum supported Rust version (1.88) and compiles the benchmarks.
+
+The browser demo lives in [`web/`](web): a small crate that wraps the library with `wasm-bindgen`, plus a static page. The *Demo site* workflow tests it, builds the WebAssembly, takes the screenshots above with Playwright and publishes the page to GitHub Pages.
+
+```bash
+cd web && cargo test && cargo build --release --target wasm32-unknown-unknown
+wasm-bindgen --target web --out-dir site/pkg target/wasm32-unknown-unknown/release/logsift_web.wasm
+python3 -m http.server -d site 8000   # http://localhost:8000
+```
 
 ## License
 

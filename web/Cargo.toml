@@ -1,0 +1,24 @@
+[package]
+name = "logsift-web"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Logsift compiled to WebAssembly for the in-browser demo"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+logsift = { path = ".." }
+chrono = { version = "0.4.46", default-features = false, features = ["std", "serde"] }
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+wasm-bindgen = "=0.2.130"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = "debuginfo"
