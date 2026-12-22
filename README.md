@@ -12,7 +12,7 @@ Logsift is a fast command-line tool for searching and summarising logs. It reads
 
 **[Try Logsift in your browser](https://csjony.github.io/logsift/)**: the same Rust parser, filters and summary, compiled to WebAssembly. It opens with an hour of sample shop logs that hide a payment outage; your own files stay on your machine.
 
-[![Logsift demo: errors in an hour of shop logs](https://csjony.github.io/logsift/shots/errors.png)](https://csjony.github.io/logsift/)
+[![Logsift demo: the error summary for an hour of shop logs](https://csjony.github.io/logsift/shots/summary.png)](https://csjony.github.io/logsift/)
 
 ## Examples
 

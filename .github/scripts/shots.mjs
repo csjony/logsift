@@ -12,6 +12,9 @@ page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 await page.goto(base, { waitUntil: "networkidle" });
 await page.waitForSelector("#hits tbody tr td.mono");
 await page.screenshot({ path: `${out}/errors.png`, fullPage: false });
+await page.evaluate(() => document.querySelector("#stats").closest("section").scrollIntoView());
+await page.screenshot({ path: `${out}/summary.png`, fullPage: false });
+await page.evaluate(() => window.scrollTo(0, 0));
 
 await page.selectOption("#level", "");
 await page.fill("#field", "service=payments");
