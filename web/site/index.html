@@ -4,68 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logsift: search and summarise logs in your browser</title>
-<meta name="description" content="Live demo of Logsift, a Rust log search tool, compiled to WebAssembly. Filter JSON, logfmt and plain-text logs and see error peaks and top message patterns.">
+<meta name="description" content="Live demo of Logsift, a Rust log search tool, compiled to WebAssembly. Filter JSON, logfmt and plain-text logs, see activity over time, error peaks, message patterns and field values.">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236ea8ff'/%3E%3Cpath d='M8 10h16M8 16h11M8 22h7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="./">Logsift <small>live demo</small></a>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="./"><span class="mark">≡</span> Logsift <small>live demo</small></a>
+  <span class="tag">Rust · WebAssembly · runs in your browser</span>
   <nav><a href="https://github.com/csjony/logsift">Source on GitHub</a><a href="https://github.com/csjony/logsift#install">Install the CLI</a></nav>
 </div></header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1>Find the incident in a few seconds</h1>
-    <p>This page runs the real Logsift parser, filters and summary, compiled from Rust to WebAssembly. JSON, logfmt and plain-text lines can be mixed in one file. Your logs never leave the browser.</p>
-    <div class="chips"><span class="chip">Rust</span><span class="chip">WebAssembly</span><span class="chip">Regex filters</span><span class="chip">Pattern folding</span><span class="chip">Same code as the CLI</span></div>
-  </section>
-
-  <section class="grid two">
-    <div class="panel">
+<main class="app wrap wide">
+  <aside class="side">
+    <section class="panel">
       <h2>Logs</h2>
-      <textarea id="logs" spellcheck="false" aria-label="Log lines"></textarea>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
-        <button id="sample" type="button">Load the sample (shop API, 1 hour)</button>
-        <label class="muted" style="text-transform:none;letter-spacing:0;margin:0;cursor:pointer">
-          <input id="file" type="file" accept=".log,.txt,.jsonl,.json" style="display:none"> <span style="text-decoration:underline">Open a log file</span>
-        </label>
-        <span id="linecount" class="muted" style="margin-left:auto;font-size:13px"></span>
+      <p class="muted small">The real Logsift parser, filters and summary, compiled from Rust. JSON, logfmt and plain text can be mixed. Nothing leaves this page.</p>
+      <div class="row">
+        <button id="sample" type="button" class="primary">Load the sample</button>
+        <label class="button" for="file">Open a file</label>
+        <input id="file" type="file" accept=".log,.txt,.jsonl,.json,.ndjson" hidden>
       </div>
-    </div>
-    <form class="panel" id="filters">
-      <h2>Filters</h2>
-      <div class="grid two" style="gap:12px">
-        <div><label for="level">Minimum level</label>
-          <select id="level"><option value="">Any</option><option>debug</option><option>info</option><option>warn</option><option selected>error</option></select></div>
-        <div><label for="field">Field equals</label><input id="field" placeholder="service=payments"></div>
-        <div><label for="match">Line matches (regex)</label><input id="match" placeholder="checkout|charge"></div>
-        <div><label for="exclude">Line does not match</label><input id="exclude" placeholder="healthz"></div>
-        <div><label for="since">Since</label><input id="since" placeholder="2026-12-01T14:15:00Z"></div>
-        <div><label for="until">Until</label><input id="until" placeholder="2026-12-01T14:30:00Z"></div>
+      <p id="source" class="muted small"></p>
+      <details id="paste"><summary>Paste or edit lines</summary><textarea id="logs" spellcheck="false" aria-label="Log lines"></textarea></details>
+    </section>
+
+    <form class="panel" id="filters" autocomplete="off">
+      <div class="panel-head"><h2>Filters</h2><button id="reset" type="button" class="link">Reset</button></div>
+      <label for="level">Minimum level</label>
+      <div class="seg" id="levels" role="radiogroup" aria-label="Minimum level">
+        <button type="button" data-level="" class="on">Any</button><button type="button" data-level="info">Info</button><button type="button" data-level="warn">Warn</button><button type="button" data-level="error">Error</button>
       </div>
-      <label style="text-transform:none;letter-spacing:0;margin-top:12px;display:flex;gap:8px;align-items:center"><input id="icase" type="checkbox" style="width:auto"> Ignore case in regex filters</label>
-      <p class="muted" style="font-size:13px;margin:10px 0 0">The CLI equivalent:</p>
-      <pre id="cli" class="mono note" style="margin:6px 0 0;white-space:pre-wrap"></pre>
+      <input id="level" type="hidden" value="">
+      <label for="match">Line matches (regex)</label><input id="match" placeholder="checkout|charge">
+      <label for="exclude">Line does not match</label><input id="exclude" placeholder="healthz">
+      <label for="field">Field equals</label><input id="field" placeholder="service=payments">
+      <div class="two-col">
+        <div><label for="since">Since</label><input id="since" placeholder="14:15 or 30m"></div>
+        <div><label for="until">Until</label><input id="until" placeholder="2026-12-01T14:30Z"></div>
+      </div>
+      <label class="inline"><input id="icase" type="checkbox"> Ignore case in regex filters</label>
       <div id="err" class="error-box" role="alert"></div>
     </form>
-  </section>
 
-  <section class="panel">
-    <h2>Summary</h2>
-    <div class="stats" id="stats"></div>
-    <div class="grid two" style="margin-top:16px">
-      <div><h2 style="font-size:15px">Most common message patterns</h2><table id="top"><thead><tr><th>Count</th><th>Pattern</th></tr></thead><tbody></tbody></table></div>
-      <div><h2 style="font-size:15px">Structured fields</h2><table id="fields"><thead><tr><th>Field</th><th>Lines</th></tr></thead><tbody></tbody></table></div>
+    <section class="panel">
+      <h2>The same search in the CLI</h2>
+      <pre id="cli" class="mono note"></pre>
+    </section>
+  </aside>
+
+  <div class="content">
+    <div class="intro">
+      <h1>Find the incident in a few seconds</h1>
+      <p>The sample is an hour of a made-up shop's logs with a payment outage hidden in it. Click a red bar, a pattern or a field value to dig in.</p>
     </div>
-  </section>
+    <div id="active" class="active" aria-live="polite"></div>
 
-  <section class="panel">
-    <h2>Matching lines <span id="shown" class="muted" style="font-weight:400;font-size:14px"></span></h2>
-    <div style="overflow-x:auto"><table id="hits"><thead><tr><th>#</th><th>Time</th><th>Level</th><th>Format</th><th>Message</th></tr></thead><tbody></tbody></table></div>
-  </section>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Activity <span id="span" class="muted small"></span></h2>
+        <div class="legend"><span class="k all">all lines</span><span class="k error">errors</span><span class="k warn">warnings</span><span class="k info">info</span><span class="k other">other</span></div>
+      </div>
+      <div id="chart" class="chart"></div>
+      <p class="muted small">Click a bar to look only at that window, shift-click to widen it. Bars show every line in grey and the matching ones in colour.</p>
+    </section>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="grid two">
+      <section class="panel"><h2>Message patterns</h2><p class="muted small">Similar messages folded together, worst level first.</p><div id="patterns"></div></section>
+      <section class="panel"><h2>Fields</h2><p class="muted small">The most common values in the matching lines. Click one to filter on it.</p><div id="fields"></div></section>
+    </div>
+
+    <section class="panel">
+      <h2>Matching lines <span id="shown" class="muted small"></span></h2>
+      <div class="table-wrap"><table id="hits"><thead><tr><th>#</th><th>Time (UTC)</th><th>Level</th><th>Message</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
 </main>
-<footer class="wrap">Logsift is a portfolio project by Md. Jamshedul Hoque, built with AI-assisted engineering. MIT licensed.</footer>
+<footer class="wrap wide">Logsift is a portfolio project by Md. Jamshedul Hoque, built with AI-assisted engineering. MIT licensed.</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

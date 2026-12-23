@@ -1,8 +1,6 @@
 //! The same parsing, filtering and summary code as the `logsift` CLI, exposed to the
 //! browser. Everything runs on the visitor's machine; no log text leaves the page.
 
-use std::collections::BTreeMap;
-
 use chrono::{DateTime, Utc};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -12,7 +10,7 @@ use logsift::filter::Filter;
 use logsift::level::Level;
 use logsift::parse::parse_line;
 use logsift::record::Record;
-use logsift::summary::{Report, Summary};
+use logsift::summary::{Bucket, Report, Summary};
 use logsift::timearg::parse_time_arg;
 
 /// Filter options as the page sends them.
@@ -46,7 +44,9 @@ pub struct Output {
     pub matched: usize,
     pub hits: Vec<Hit>,
     pub summary: Report,
-    pub fields: Vec<(String, u64)>,
+    /// Every line over time, and the matching ones on the same buckets, for the chart.
+    pub activity: Vec<Bucket>,
+    pub matched_activity: Vec<Bucket>,
 }
 
 pub fn build_filter(o: &Options) -> Result<Filter, String> {
@@ -107,7 +107,7 @@ pub fn analyse(logs: &str, o: &Options) -> Result<Output, String> {
     let filter = build_filter(o)?;
     let limit = if o.limit == 0 { 200 } else { o.limit };
     let mut summary = Summary::default();
-    let mut fields: BTreeMap<String, u64> = BTreeMap::new();
+    let mut everything = Summary::default();
     let mut hits = Vec::new();
     let (mut lines, mut matched) = (0, 0);
     for (i, raw) in logs.lines().enumerate() {
@@ -116,14 +116,12 @@ pub fn analyse(logs: &str, o: &Options) -> Result<Output, String> {
         }
         lines += 1;
         let record = parse_line(raw);
+        everything.add_activity(&record);
         if !filter.matches(raw, &record) {
             continue;
         }
         matched += 1;
         summary.add(&record);
-        for k in record.fields.keys() {
-            *fields.entry(k.clone()).or_default() += 1;
-        }
         if hits.len() < limit {
             hits.push(Hit {
                 line: i + 1,
@@ -132,14 +130,20 @@ pub fn analyse(logs: &str, o: &Options) -> Result<Output, String> {
             });
         }
     }
-    let mut fields: Vec<_> = fields.into_iter().collect();
-    fields.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    let (activity, matched_activity) = match everything.timeline_grid() {
+        Some((start, step, count)) => (
+            everything.timeline_on(start, step, count),
+            summary.timeline_on(start, step, count),
+        ),
+        None => (Vec::new(), Vec::new()),
+    };
     Ok(Output {
         lines,
         matched,
         hits,
         summary: summary.report(if o.top == 0 { 8 } else { o.top }),
-        fields,
+        activity,
+        matched_activity,
     })
 }
 
@@ -171,7 +175,26 @@ ts=2026-12-01T10:00:05Z level=error msg="payment 9911 failed" user=42
         assert_eq!(out.lines, 3);
         assert_eq!(out.matched, 2);
         assert_eq!(out.summary.total, 2);
-        assert!(out.fields.iter().any(|(k, n)| k == "user" && *n == 1));
+        let user = out
+            .summary
+            .fields
+            .iter()
+            .find(|f| f.name == "user")
+            .unwrap();
+        assert_eq!((user.lines, user.top[0].0.as_str()), (1, "42"));
+        // The chart shows all three lines, and the two that match, on the same buckets.
+        let all: u64 = out
+            .activity
+            .iter()
+            .map(|b| b.errors + b.warnings + b.info + b.other)
+            .sum();
+        let hit: u64 = out
+            .matched_activity
+            .iter()
+            .map(|b| b.errors + b.warnings + b.info + b.other)
+            .sum();
+        assert_eq!((all, hit), (3, 2));
+        assert_eq!(out.activity.len(), out.matched_activity.len());
     }
 
     #[test]

@@ -12,7 +12,14 @@ Logsift is a fast command-line tool for searching and summarising logs. It reads
 
 **[Try Logsift in your browser](https://csjony.github.io/logsift/)**: the same Rust parser, filters and summary, compiled to WebAssembly. It opens with an hour of sample shop logs that hide a payment outage; your own files stay on your machine.
 
-[![Logsift demo: the error summary for an hour of shop logs](https://csjony.github.io/logsift/shots/summary.png)](https://csjony.github.io/logsift/)
+- An **activity chart** of every line over time, with the matching ones stacked by level. Click a bar to zoom the search to that window.
+- **Message patterns** with *Only* and *Hide* buttons that turn a pattern into the right regex filter.
+- **Field values**: the most common values of each structured field (`service=payments 112`), one click to filter on them; id-like fields are recognised and left out.
+- Click a line to see its parsed fields and the raw text. The equivalent CLI command updates as you go.
+
+| The sample hour, with the outage in red | Zoomed to the worst minutes, one line opened |
+|---|---|
+| [![Overview](https://csjony.github.io/logsift/shots/overview.png)](https://csjony.github.io/logsift/) | [![Incident](https://csjony.github.io/logsift/shots/incident.png)](https://csjony.github.io/logsift/) |
 
 ## Examples
 
@@ -23,13 +30,21 @@ from       2026-12-01T10:00:00+00:00
 to         2026-12-01T10:03:00+00:00
 levels     fatal 1, error 3, warn 2, info 5
 peak       3 errors in the minute from 2026-12-01T10:01:00+00:00
+activity   ▃█▅▂  (one mark = 1 min)
+errors      █▂
 
   count  level  pattern
       1  fatal  lost connection to <ip>
       2  error  payment <n> failed: card declined
       1  error  [worker-<n>] job <n> failed after <n> retries
       ...
+
+  field       top values
+  service     api 6, payments 3, worker 2
+  route       /api/pay 3, /api/cart 2
 ```
+
+The summary's `--json` report also has the activity timeline (at most 60 buckets of a round size, from one minute to a day) and every field's most common values. Distinct values are counted up to 500 per field, so memory stays bounded on huge files.
 
 ```bash
 logsift search --level error --since 2h app.jsonl.gz          # errors in the last two hours
