@@ -24,9 +24,14 @@ const worst = await page.evaluate(() => {
 await page.locator(`.chart .bucket[data-i="${worst}"]`).click();
 await page.locator('#levels button[data-level="error"]').click();
 await page.waitForTimeout(200);
+await page.evaluate(() => window.scrollTo(0, 0));
+await shot("incident");
+
+// One line opened: its parsed fields and the raw text.
 await page.locator("#hits tbody tr.line").first().click();
 await page.locator("#hits tr.detail").waitFor();
-await shot("incident");
+await page.waitForTimeout(200);
+await page.locator("#hits").screenshot({ path: `${out}/line.png` });
 
 // Field values: what the failing payments have in common.
 await page.locator("#reset").click();

@@ -17,7 +17,7 @@ Logsift is a fast command-line tool for searching and summarising logs. It reads
 - **Field values**: the most common values of each structured field (`service=payments 112`), one click to filter on them; id-like fields are recognised and left out.
 - Click a line to see its parsed fields and the raw text. The equivalent CLI command updates as you go.
 
-| The sample hour, with the outage in red | Zoomed to the worst minutes, one line opened |
+| The sample hour, with the outage in red | Zoomed to the worst minutes, errors only |
 |---|---|
 | [![Overview](https://csjony.github.io/logsift/shots/overview.png)](https://csjony.github.io/logsift/) | [![Incident](https://csjony.github.io/logsift/shots/incident.png)](https://csjony.github.io/logsift/) |
 
