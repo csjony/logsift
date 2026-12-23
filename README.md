@@ -1,12 +1,44 @@
+<div align="center">
+
 # Logsift
 
-**Find the line that matters in gigabytes of logs, and see what is going wrong at a glance.**
+**Fast log search and summaries on the command line, in Rust: JSON, logfmt and plain text, grouped into patterns. The same code runs in your browser.**
 
-Logsift is a fast command-line tool for searching and summarising logs. It reads JSON lines, logfmt and plain-text logs (also mixed in one file, gzipped, or piped in), normalises timestamps and levels, and folds similar messages together so that "payment 1001 failed" and "payment 1002 failed" show up as one pattern with a count.
+<p><a href="https://csjony.github.io/logsift/"><img alt="Try Logsift" src="https://img.shields.io/badge/Try%20Logsift-in%20your%20browser-1e293b?style=for-the-badge"></a></p>
 
-> Portfolio project by Md. Jamshedul Hoque, built with AI-assisted engineering, written in Rust.
+<p><a href="https://github.com/csjony/logsift/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/csjony/logsift/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://github.com/csjony/logsift/actions/workflows/pages.yml"><img alt="Demo site build" src="https://github.com/csjony/logsift/actions/workflows/pages.yml/badge.svg"></a><br>
+<img alt="Rust" src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white">
+<img alt="WebAssembly" src="https://img.shields.io/badge/WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white">
+<img alt="clap" src="https://img.shields.io/badge/clap-555555?style=flat-square">
+<img alt="license MIT" src="https://img.shields.io/badge/license%20MIT-64748b?style=flat-square"></p>
 
-[![CI](https://github.com/csjony/logsift/actions/workflows/ci.yml/badge.svg)](https://github.com/csjony/logsift/actions/workflows/ci.yml)
+</div>
+
+> Portfolio project, built with AI-assisted engineering. I designed it, reviewed every file and can walk through any part of it.
+
+![Logsift walkthrough: the overview of an hour of logs, an incident, the payments service and one line in detail](docs/walkthrough.gif)
+
+The demo is the same Rust parser, filters and summary compiled to WebAssembly, opening with an hour of sample shop logs.
+
+## For reviewers
+
+**What it shows, in 30 seconds**
+
+- Idiomatic Rust: a small library with a thin CLI on top, streaming input so big files don't load into memory.
+- Parsing three log formats into one record type, with time and level filters.
+- Grouping similar messages by fingerprinting what changes between them (ids, numbers, addresses).
+- Integration tests on the CLI, and a WebAssembly build of the same library.
+
+**Code worth reading**
+
+| File | Why |
+| --- | --- |
+| [`src/parse.rs`](src/parse.rs) | One line of JSON, logfmt or plain text to a record |
+| [`src/fingerprint.rs`](src/fingerprint.rs) | Grouping similar messages into patterns |
+| [`src/summary.rs`](src/summary.rs) | The summary: counts, levels, top patterns |
+| [`src/filter.rs`](src/filter.rs) | Filters by level, time and text |
+| [`tests/cli.rs`](tests/cli.rs) | End-to-end tests of the command |
 
 ## Live demo
 
