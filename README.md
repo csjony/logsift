@@ -15,7 +15,7 @@
 
 </div>
 
-> Portfolio project, built with AI-assisted engineering. I designed it, reviewed every file and can walk through any part of it.
+> Portfolio project, built with AI-assisted engineering..
 
 ![Logsift walkthrough: the overview of an hour of logs, an incident, the payments service and one line in detail](docs/walkthrough.gif)
 
