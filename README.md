@@ -17,7 +17,7 @@
 
 > Portfolio project, built with AI-assisted engineering.
 
-![Logsift walkthrough: the overview of an hour of logs, an incident, the payments service and one line in detail](docs/walkthrough.gif)
+![Logsift walkthrough: an hour of logs, the minute the errors peak, and the payments service behind them](docs/walkthrough.gif)
 
 The demo is the same Rust parser, filters and summary compiled to WebAssembly, opening with an hour of sample shop logs.
 
