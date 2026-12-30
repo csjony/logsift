@@ -110,7 +110,7 @@ footer { color: var(--muted); font-size: 0.9rem; padding-top: 30px; padding-bott
 @media (max-width: 640px) {
   .top, main, footer { padding-left: 16px; padding-right: 16px; }
   .search { padding-top: 22px; }
-  .files { flex: 1; } .files > * { flex: 1; justify-content: center; }
+  .files { flex: 1 0 100%; } .files > * { flex: 1; justify-content: center; }
   .panel { padding: 16px 14px; }
   .legend { margin-left: 0; }
   .pattern { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 10px; } .acts { grid-column: 2; }
