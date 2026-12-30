@@ -19,7 +19,6 @@ const MAX_BUCKETS: i64 = 60;
 struct Group {
     count: u64,
     example: String,
-    worst: Option<Level>,
 }
 
 /// Accumulates statistics; summaries from different files are merged.
@@ -28,7 +27,7 @@ pub struct Summary {
     total: u64,
     by_level: BTreeMap<Level, u64>,
     unlevelled: u64,
-    groups: HashMap<String, Group>,
+    groups: HashMap<(Option<Level>, String), Group>,
     errors_per_minute: BTreeMap<DateTime<Utc>, u64>,
     /// Lines per minute, split into error+, warn, info and everything else.
     per_minute: BTreeMap<DateTime<Utc>, [u64; 4]>,
@@ -131,12 +130,14 @@ impl Summary {
                 f.overflow = true;
             }
         }
-        let g = self.groups.entry(fingerprint(&r.message)).or_default();
+        let g = self
+            .groups
+            .entry((r.level, fingerprint(&r.message)))
+            .or_default();
         g.count += 1;
         if g.example.is_empty() {
             g.example = r.message.chars().take(200).collect();
         }
-        g.worst = g.worst.max(r.level);
     }
 
     pub fn merge(mut self, other: Summary) -> Summary {
@@ -151,7 +152,6 @@ impl Summary {
             if mine.example.is_empty() {
                 mine.example = g.example;
             }
-            mine.worst = mine.worst.max(g.worst);
         }
         for (m, n) in other.errors_per_minute {
             *self.errors_per_minute.entry(m).or_default() += n;
@@ -192,10 +192,9 @@ impl Summary {
     pub fn report(&self, top: usize) -> Report {
         let mut groups: Vec<_> = self.groups.iter().collect();
         groups.sort_by(|(ka, a), (kb, b)| {
-            b.worst
-                .cmp(&a.worst)
+            kb.0.cmp(&ka.0)
                 .then(b.count.cmp(&a.count))
-                .then(ka.cmp(kb))
+                .then(ka.1.cmp(&kb.1))
         });
         let mut by_level: BTreeMap<String, u64> = self
             .by_level
@@ -221,10 +220,10 @@ impl Summary {
             top: groups
                 .into_iter()
                 .take(top)
-                .map(|(k, g)| TopMessage {
+                .map(|((level, pattern), g)| TopMessage {
                     count: g.count,
-                    level: g.worst,
-                    pattern: k.clone(),
+                    level: *level,
+                    pattern: pattern.clone(),
                     example: g.example.clone(),
                 })
                 .collect(),
@@ -435,6 +434,22 @@ mod tests {
             (peak.minute.to_rfc3339().as_str(), peak.errors),
             ("2026-12-01T10:00:00+00:00", 2)
         );
+    }
+
+    #[test]
+    fn the_same_message_at_two_levels_is_two_groups() {
+        let s = summary(&[
+            r#"{"level":"error","msg":"GET /cart 502 in 9ms"}"#,
+            r#"{"level":"info","msg":"GET /cart 200 in 3ms"}"#,
+            r#"{"level":"info","msg":"GET /cart 200 in 4ms"}"#,
+        ]);
+        let top: Vec<_> = s
+            .report(10)
+            .top
+            .iter()
+            .map(|t| (t.level, t.count))
+            .collect();
+        assert_eq!(top, [(Some(Level::Error), 1), (Some(Level::Info), 2)]);
     }
 
     #[test]

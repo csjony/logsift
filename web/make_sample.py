@@ -11,15 +11,23 @@ routes = ["/api/orders", "/api/cart", "/api/products", "/api/checkout", "/health
 lines = []
 t = start
 while t < start + timedelta(hours=1):
-    t += timedelta(seconds=rng.randint(2, 9))
-    ts = t.isoformat().replace("+00:00", "Z")
+    t += timedelta(seconds=rng.uniform(0.2, 1.6))
+    ts = t.strftime("%Y-%m-%dT%H:%M:%SZ")
     outage = start + timedelta(minutes=20) <= t < start + timedelta(minutes=26)
     kind = rng.random()
     if kind < 0.5:
         route = rng.choice(routes)
-        status = 502 if outage and route == "/api/checkout" else rng.choice([200, 200, 200, 201, 404])
+        post = route == "/api/checkout"
+        if outage and post and rng.random() < 0.85:
+            status = 502
+        elif post:
+            status = 201
+        else:
+            status = 404 if route == "/api/products" and rng.random() < 0.06 else 200
         ms = rng.randint(4, 90) if status < 500 else rng.randint(900, 3000)
-        level = "error" if status >= 500 else ("warn" if ms > 80 else "info")
+        if status < 500 and route != "/healthz" and rng.random() < 0.03:
+            ms = rng.randint(400, 1400)
+        level = "error" if status >= 500 else ("warn" if ms >= 400 else "info")
         lines.append(json.dumps({"time": ts, "level": level, "msg": f"{'POST' if route == '/api/checkout' else 'GET'} {route} {status} in {ms}ms",
                                  "route": route, "status": status, "request_id": f"req-{rng.randrange(16**6):06x}", "service": "api"}))
     elif kind < 0.8:

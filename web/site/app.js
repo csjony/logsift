@@ -3,9 +3,12 @@ import init, { run } from "./pkg/logsift_web.js";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const FILTERS = ["level", "field", "match", "exclude", "since", "until"];
-const LABELS = { level: "level ≥", field: "field", match: "matches", exclude: "not", since: "since", until: "until" };
+const LABELS = { level: "level", field: "field", match: "matches", exclude: "without", since: "from", until: "until" };
 let timer;
 let last = null; // the latest output, for click handlers
+let isSample = false;
+let limit = 60;
+let sourceName = "";
 const opened = new Set(); // line numbers expanded in the table
 
 function options() {
@@ -18,14 +21,13 @@ function options() {
     until: $("until").value || null,
     ignore_case: $("icase").checked,
     now_ms: Date.now(),
-    limit: 300,
+    limit,
     top: 8,
   };
 }
 
 function set(id, value) {
   $(id).value = value;
-  if (id === "level") document.querySelectorAll("#levels button").forEach((b) => b.classList.toggle("on", b.dataset.level === value));
   render();
 }
 
@@ -43,7 +45,7 @@ function cliLine(o) {
 }
 
 const hhmm = (t) => (t ? t.slice(11, 16) : "");
-const fmtTime = (t) => (t ? t.replace("T", " ").replace(/\.\d+/, "").replace(/Z|\+00:00/, "") : "");
+const clock = (t) => (t ? t.slice(11, 19) : "");
 const total = (b) => b.errors + b.warnings + b.info + b.other;
 const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
 
@@ -64,7 +66,7 @@ function renderChart(out) {
     $("span").textContent = "";
     return;
   }
-  const W = 1000, H = 170, top = 8, base = 148;
+  const W = 1000, top = 8, base = 190;
   const max = Math.max(1, ...all.map(total));
   const bw = W / all.length;
   const y = (n) => ((base - top) * n) / max;
@@ -85,18 +87,49 @@ function renderChart(out) {
     svg += `<g class="bucket" data-i="${i}"><title>${esc(label)}</title><rect class="bg${inSel ? " sel" : ""}" x="${x}" y="${top - 6}" width="${bw}" height="${base - top + 6}"/>` +
       `<rect class="all" x="${x + 1}" y="${base - y(total(b))}" width="${Math.max(1, bw - 2)}" height="${y(total(b))}"/>${stack}</g>`;
   });
-  const every = Math.max(1, Math.ceil(all.length / 8));
-  all.forEach((b, i) => {
-    if (i % every === 0) svg += `<text x="${i * bw + 2}" y="${H - 4}">${hhmm(b.start)}</text><line x1="${i * bw}" x2="${i * bw}" y1="${base}" y2="${base + 5}"/>`;
-  });
-  svg += `<line x1="0" x2="${W}" y1="${base}" y2="${base}"/>`;
-  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lines over time">${svg}</svg>`;
-  $("span").textContent = `${hhmm(all[0].start)} to ${hhmm(end(all[all.length - 1]))} UTC, ${all[0].minutes} min per bar`;
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${base}" preserveAspectRatio="none" role="img" aria-label="Lines over time, errors in red. Click a bar to look at that window, shift-click to widen it.">${svg}</svg>` +
+    `<div class="axis" aria-hidden="true">${[0, 0.25, 0.5, 0.75].map((f) => `<span>${hhmm(all[Math.floor(f * all.length)].start)}</span>`).join("")}<span>${hhmm(end(all[all.length - 1]))}</span></div>`;
+  $("span").textContent = `UTC, ${all[0].minutes === 1 ? "a minute" : `${all[0].minutes} minutes`} per bar. Click a bar to look closer.`;
 }
 
-function renderActive(o) {
+/** The level buttons, each with how many lines the other filters leave at that level or above. */
+function renderLevels(logs, o) {
+  const s = JSON.parse(run(logs, JSON.stringify({ ...o, level: null, limit: 0 }))).summary.by_level || {};
+  const n = (...levels) => levels.reduce((t, l) => t + (s[l] || 0), 0);
+  const errors = n("error", "fatal"), warnings = errors + n("warn");
+  const everything = Object.values(s).reduce((t, x) => t + x, 0);
+  $("levels").innerHTML = [["", "All lines", everything], ["warn", "Warnings and errors", warnings], ["error", "Errors", errors]]
+    .map(([v, label, count]) => `<button type="button" class="${v}" data-level="${v}" aria-pressed="${$("level").value === v}">${label} <b>${count.toLocaleString()}</b></button>`).join("");
+}
+
+/** One sentence on what the log holds, with a way straight to the trouble. */
+function renderStory(logs) {
+  const whole = JSON.parse(run(logs, JSON.stringify({ level: null, fields: [], match: [], exclude: [], since: null, until: null, ignore_case: false, now_ms: Date.now(), limit: 0, top: 1 })));
+  const s = whole.summary;
+  const errors = (s.by_level?.error || 0) + (s.by_level?.fatal || 0);
+  const what = isSample ? "an hour of a made-up shop's logs" : esc(sourceName);
+  const peak = s.error_rate_peak;
+  $("story").innerHTML = `This is ${what}: <b>${plural(whole.lines, "line", "lines")}</b>, ${errors ? `<b>${plural(errors, "error", "errors")}</b>` : "no errors"}.` +
+    (peak ? ` They peak at ${hhmm(peak.minute)}. <button type="button" id="peak">Show me what happened</button>` : "");
+  $("peak")?.addEventListener("click", () => {
+    const at = Date.parse(peak.minute);
+    $("since").value = new Date(at - 3 * 60000).toISOString().replace(".000Z", "Z");
+    $("until").value = new Date(at + 4 * 60000).toISOString().replace(".000Z", "Z");
+    set("level", "error");
+  });
+}
+
+/** A filter as people read it: "14:20", "errors", not a full timestamp. */
+function shown(id) {
+  const v = $(id).value;
+  if (id === "level") return v === "error" ? "errors" : "warnings and errors";
+  return id === "since" || id === "until" ? v.replace(/^\d{4}-\d\d-\d\dT(\d\d:\d\d):00Z$/, "$1") : v;
+}
+
+function renderActive() {
   const chips = FILTERS.filter((id) => $(id).value).map((id) =>
-    `<span class="pill">${LABELS[id]} <b>${esc($(id).value)}</b><button type="button" data-clear="${id}" aria-label="Remove">×</button></span>`);
+    `<span class="pill">${LABELS[id]} <b title="${esc($(id).value)}">${esc(shown(id))}</b><button type="button" data-clear="${id}" aria-label="Remove this filter">×</button></span>`);
+  if (chips.length || $("icase").checked) chips.push(`<button type="button" id="reset">Clear all</button>`);
   $("active").innerHTML = chips.join("");
 }
 
@@ -113,46 +146,35 @@ function render() {
     return;
   }
   last = out;
-  renderActive(o);
+  renderActive();
+  renderLevels(logs, o);
   renderChart(out);
   const s = out.summary;
-  const by = s.by_level || {};
-  const peak = s.error_rate_peak;
-  const errors = (by.error || 0) + (by.fatal || 0);
-  $("stats").innerHTML = [
-    ["", out.matched.toLocaleString(), `of ${plural(out.lines, "line", "lines")} match`],
-    [errors ? "bad" : "", errors, plural(errors, "error", "errors").replace(/^[\d,]+ /, "")],
-    [by.warn ? "warn" : "", by.warn || 0, "warnings"],
-    [peak ? "bad" : "", peak ? peak.errors : 0, peak ? `errors at the peak, ${hhmm(peak.minute)} UTC` : "no error peak"],
-    ["", s.first ? `${hhmm(s.first)}–${hhmm(s.last)}` : "–", "time span (UTC)"],
-  ].map(([cls, b, t]) => `<div class="stat ${cls}"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
-
-  const max = Math.max(1, ...s.top.map((t) => t.count));
   $("patterns").innerHTML = s.top.map((t, i) =>
-    `<div class="pattern"><div class="n">${t.count.toLocaleString()}<div class="bar"><i style="width:${(t.count / max) * 100}%"></i></div></div>` +
+    `<div class="pattern"><div class="n">${t.count.toLocaleString()}</div>` +
     `<div class="p">${t.level ? `<span class="lvl ${t.level}">${t.level.toUpperCase()}</span>` : ""}${esc(t.pattern)}</div>` +
-    `<div class="acts"><button type="button" data-only="${i}" title="Show only these lines">Only</button><button type="button" data-hide="${i}" title="Hide these lines">Hide</button></div></div>`,
+    `<div class="acts"><button type="button" data-only="${i}" aria-label="Show only these lines">Only these</button><button type="button" data-hide="${i}" aria-label="Hide these lines">Hide</button></div></div>`,
   ).join("") || `<p class="muted">Nothing matches.</p>`;
 
   // A field whose values are nearly all different (a request id) gets no chips: one line each says nothing.
   const fields = s.fields.filter((f) => f.top.length).slice(0, 7);
   $("fields").innerHTML = fields.map((f) => {
     const idLike = f.capped || (f.distinct > 20 && f.top[0][1] <= 2);
-    const head = `<div class="fh"><b>${esc(f.name)}</b><span class="muted">${plural(f.lines, "line", "lines")}, ${f.capped ? `${f.distinct}+` : f.distinct} ${f.distinct === 1 ? "value" : "values"}${idLike ? ", an id" : ""}</span></div>`;
+    const head = `<div class="fh"><b>${esc(f.name)}</b><span>${idLike ? "different on nearly every line" : plural(f.lines, "line", "lines")}</span></div>`;
     const chips = idLike ? "" : `<div class="values">${f.top.map(([v, n]) => `<button type="button" data-field="${esc(f.name)}=${esc(v)}">${esc(v)}<small>${n}</small></button>`).join("")}</div>`;
     return `<div class="field">${head}${chips}</div>`;
   }).join("") || `<p class="muted">No structured fields in the matching lines.</p>`;
 
-  $("shown").textContent = out.matched > out.hits.length ? `first ${out.hits.length} of ${out.matched.toLocaleString()}` : `${out.matched}`;
+  $("shown").textContent = out.matched > out.hits.length ? `The first ${out.hits.length} of ${out.matched.toLocaleString()}. Click one for its fields.` : out.matched ? `${plural(out.matched, "line", "lines")}. Click one for its fields.` : "";
+  $("more").hidden = out.matched <= out.hits.length;
   $("hits").tBodies[0].innerHTML = out.hits.map((h) => {
     const r = h.record;
-    const row = `<tr class="line${opened.has(h.line) ? " open" : ""}" data-line="${h.line}"><td class="muted">${h.line}</td>` +
-      `<td class="mono" style="white-space:nowrap">${esc(fmtTime(r.ts))}</td>` +
+    const row = `<tr class="line${opened.has(h.line) ? " open" : ""}" data-line="${h.line}"><td>${esc(clock(r.ts))}</td>` +
       `<td>${r.level ? `<span class="lvl ${r.level}">${r.level.toUpperCase()}</span>` : ""}</td><td class="msg">${esc(r.message)}</td></tr>`;
     if (!opened.has(h.line)) return row;
     const kv = Object.entries(r.fields || {}).map(([k, v]) => `<button type="button" data-field="${esc(k)}=${esc(v)}"><i>${esc(k)}=</i>${esc(v)}</button>`).join("");
-    return row + `<tr class="detail"><td></td><td colspan="3"><div class="kv">${kv || `<span class="muted small">No fields: a ${r.format} line.</span>`}</div><pre>${esc(h.raw)}</pre></td></tr>`;
-  }).join("") || `<tr><td colspan="4" class="muted">No lines match these filters.</td></tr>`;
+    return row + `<tr class="detail"><td colspan="3"><div class="kv">${kv || `<span class="muted">A plain-text line, so no fields.</span>`}</div><pre>${esc(h.raw)}</pre></td></tr>`;
+  }).join("") || `<tr><td colspan="3">No lines match these filters.</td></tr>`;
 }
 
 const schedule = () => { clearTimeout(timer); timer = setTimeout(render, 120); };
@@ -160,32 +182,58 @@ const schedule = () => { clearTimeout(timer); timer = setTimeout(render, 120); }
 function useLogs(text, source) {
   $("logs").value = text;
   opened.clear();
-  $("source").textContent = `${source}: ${plural(text.split("\n").filter((l) => l.trim()).length, "line", "lines")}`;
+  limit = 60;
+  isSample = source === "";
+  sourceName = source;
+  $("sample").hidden = isSample;
+  FILTERS.forEach((id) => ($(id).value = ""));
+  renderStory(text);
   render();
 }
 
 async function loadSample() {
-  useLogs(await (await fetch("sample.log")).text(), "Sample: a shop's API, payments and workers, one hour");
+  useLogs(await (await fetch("sample.log")).text(), "");
 }
 
 // Wiring.
 await init();
 ["field", "match", "exclude", "since", "until", "icase"].forEach((id) => $(id).addEventListener("input", schedule));
-$("logs").addEventListener("input", () => { $("source").textContent = "Your edited lines"; schedule(); });
+$("logs").addEventListener("input", () => {
+  isSample = false;
+  sourceName = "your edited log";
+  $("sample").hidden = false;
+  renderStory($("logs").value);
+  schedule();
+});
 $("filters").addEventListener("submit", (e) => e.preventDefault());
 $("levels").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set("level", b.dataset.level); });
-$("reset").addEventListener("click", () => { FILTERS.forEach((id) => ($(id).value = "")); $("icase").checked = false; set("level", ""); });
+$("more").addEventListener("click", () => { limit += 200; render(); });
+$("copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText($("cli").textContent);
+  $("copy").textContent = "Copied";
+  setTimeout(() => ($("copy").textContent = "Copy"), 1500);
+});
 $("sample").addEventListener("click", loadSample);
 $("file").addEventListener("change", async (e) => {
   const f = e.target.files[0];
   if (f) useLogs(await f.text(), f.name);
+  e.target.value = "";
 });
-$("active").addEventListener("click", (e) => { const b = e.target.closest("[data-clear]"); if (b) set(b.dataset.clear, ""); });
+$("active").addEventListener("click", (e) => {
+  if (e.target.id === "reset") {
+    FILTERS.forEach((id) => ($(id).value = ""));
+    $("icase").checked = false;
+    return set("level", "");
+  } const b = e.target.closest("[data-clear]"); if (b) set(b.dataset.clear, ""); });
 $("patterns").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || !last) return;
   const t = last.summary.top[Number(b.dataset.only ?? b.dataset.hide)];
-  if (b.dataset.only !== undefined) set("match", patternRegex(t.pattern));
+  if (b.dataset.only !== undefined) {
+    $("match").value = patternRegex(t.pattern);
+    if (["warn", "error"].includes(t.level)) $("level").value = t.level;
+    render();
+  }
   else set("exclude", patternRegex(t.pattern));
 });
 document.addEventListener("click", (e) => {

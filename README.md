@@ -42,10 +42,10 @@ The demo is the same Rust parser, filters and summary compiled to WebAssembly, o
 
 ## Live demo
 
-**[Try Logsift in your browser](https://csjony.github.io/logsift/)**: the same Rust parser, filters and summary, compiled to WebAssembly. It opens with an hour of sample shop logs that hide a payment outage; your own files stay on your machine.
+**[Try Logsift in your browser](https://csjony.github.io/logsift/)**: the same Rust parser, filters and summary, compiled to WebAssembly. It opens with an hour of sample shop logs that hide a payment outage, and one click goes straight to it. Your own files stay on your machine.
 
 - An **activity chart** of every line over time, with the matching ones stacked by level. Click a bar to zoom the search to that window.
-- **Message patterns** with *Only* and *Hide* buttons that turn a pattern into the right regex filter.
+- **Message patterns** with *Only these* and *Hide* buttons that turn a pattern into the right regex filter.
 - **Field values**: the most common values of each structured field (`service=payments 112`), one click to filter on them; id-like fields are recognised and left out.
 - Click a line to see its parsed fields and the raw text. The equivalent CLI command updates as you go.
 
