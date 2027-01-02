@@ -53,7 +53,8 @@ impl FromStr for Level {
         let level = match lower.as_str() {
             "trace" | "trc" | "verbose" | "10" => Level::Trace,
             "debug" | "dbg" | "d" | "7" | "20" => Level::Debug,
-            "info" | "inf" | "i" | "information" | "notice" | "6" | "5" | "30" => Level::Info,
+            "info" | "inf" | "i" | "information" | "informational" | "notice" | "6" | "5"
+            | "30" => Level::Info,
             "warn" | "warning" | "wrn" | "w" | "4" | "40" => Level::Warn,
             "error" | "err" | "e" | "3" | "50" => Level::Error,
             "fatal" | "critical" | "crit" | "panic" | "emerg" | "emergency" | "alert" | "0"

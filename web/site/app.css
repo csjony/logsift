@@ -102,7 +102,7 @@ tr.line { cursor: pointer; } tr.line:hover td, tr.open td, tr.detail td { backgr
 tr.detail td { border-top: 0; padding: 4px 12px 14px 12px; white-space: normal; }
 .kv { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; } .kv i { color: var(--muted); font-style: normal; }
 .detail pre { margin: 0; font: inherit; font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
-#more { margin-top: 14px; }
+#more, #more-patterns { margin-top: 14px; }
 .muted { color: var(--muted); }
 footer { color: var(--muted); font-size: 0.9rem; padding-top: 30px; padding-bottom: 40px; }
 

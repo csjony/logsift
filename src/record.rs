@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::Serialize;
 
 use crate::level::Level;
@@ -9,7 +9,7 @@ use crate::level::Level;
 #[derive(Debug, Clone, Serialize)]
 pub struct Record {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub ts: Option<DateTime<Utc>>,
+    pub ts: Option<Timestamp>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub level: Option<Level>,
     pub message: String,
@@ -23,5 +23,8 @@ pub struct Record {
 pub enum Format {
     Json,
     Logfmt,
+    /// An nginx or Apache access log line.
+    Access,
+    Syslog,
     Text,
 }

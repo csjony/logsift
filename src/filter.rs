@@ -1,6 +1,7 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use regex::Regex;
 
+use crate::fingerprint::pattern_of;
 use crate::level::Level;
 use crate::record::Record;
 
@@ -8,14 +9,18 @@ use crate::record::Record;
 #[derive(Debug, Default)]
 pub struct Filter {
     pub min_level: Option<Level>,
-    pub since: Option<DateTime<Utc>>,
-    pub until: Option<DateTime<Utc>>,
+    pub since: Option<Timestamp>,
+    pub until: Option<Timestamp>,
     /// All patterns must match the raw line.
     pub include: Vec<Regex>,
     /// No pattern may match the raw line.
     pub exclude: Vec<Regex>,
     /// key=value pairs that must be present (exact match on structured fields).
     pub fields: Vec<(String, String)>,
+    /// Message patterns as the summary prints them; the line must have one of these...
+    pub patterns: Vec<String>,
+    /// ...and none of these.
+    pub not_patterns: Vec<String>,
 }
 
 impl Filter {
@@ -35,18 +40,16 @@ impl Filter {
         if !self.fields.iter().all(|(k, v)| r.fields.get(k) == Some(v)) {
             return false;
         }
-        self.include.iter().all(|re| re.is_match(raw))
-            && !self.exclude.iter().any(|re| re.is_match(raw))
-    }
-
-    /// True when a cheap substring test can rule lines out before parsing.
-    pub fn is_empty(&self) -> bool {
-        self.min_level.is_none()
-            && self.since.is_none()
-            && self.until.is_none()
-            && self.include.is_empty()
-            && self.exclude.is_empty()
-            && self.fields.is_empty()
+        if !(self.include.iter().all(|re| re.is_match(raw))
+            && !self.exclude.iter().any(|re| re.is_match(raw)))
+        {
+            return false;
+        }
+        if self.patterns.is_empty() && self.not_patterns.is_empty() {
+            return true;
+        }
+        let p = pattern_of(r);
+        (self.patterns.is_empty() || self.patterns.contains(&p)) && !self.not_patterns.contains(&p)
     }
 }
 
@@ -87,6 +90,24 @@ mod tests {
             ..Default::default()
         };
         assert!(!f.matches(line, &r));
+    }
+
+    #[test]
+    fn a_pattern_from_the_summary_finds_its_lines() {
+        let line = r#"{"level":"error","msg":"order 12 rejected: \"card declined\""}"#;
+        let r = parse_line(line);
+        let p = vec![r#"order <n> rejected: "<str>""#.to_string()];
+        let only = Filter {
+            patterns: p.clone(),
+            ..Default::default()
+        };
+        let hide = Filter {
+            not_patterns: p,
+            ..Default::default()
+        };
+        assert!(only.matches(line, &r) && !hide.matches(line, &r));
+        let other = parse_line("order 12 shipped");
+        assert!(!only.matches("", &other) && hide.matches("", &other));
     }
 
     #[test]

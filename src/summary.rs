@@ -1,9 +1,9 @@
 use std::collections::{BTreeMap, HashMap};
 
-use chrono::{DateTime, DurationRound, TimeDelta, Utc};
+use jiff::Timestamp;
 use serde::Serialize;
 
-use crate::fingerprint::fingerprint;
+use crate::fingerprint::pattern_of;
 use crate::level::Level;
 use crate::record::Record;
 
@@ -12,8 +12,15 @@ use crate::record::Record;
 const MAX_VALUES_PER_FIELD: usize = 500;
 /// Longer values (stack traces, payloads) are not worth counting.
 const MAX_VALUE_LEN: usize = 80;
+/// Message patterns kept. A log whose every message is different would otherwise be held in memory
+/// whole; the ones let go are the mildest and rarest, and are still counted.
+const MAX_PATTERNS: usize = 10_000;
+/// Field names kept, for JSON that uses ids as keys.
+const MAX_FIELDS: usize = 1_000;
 /// The timeline has at most this many buckets, whatever the time span.
 const MAX_BUCKETS: i64 = 60;
+
+type Key = (Option<Level>, String);
 
 #[derive(Debug, Default, Clone)]
 struct Group {
@@ -27,13 +34,14 @@ pub struct Summary {
     total: u64,
     by_level: BTreeMap<Level, u64>,
     unlevelled: u64,
-    groups: HashMap<(Option<Level>, String), Group>,
-    errors_per_minute: BTreeMap<DateTime<Utc>, u64>,
-    /// Lines per minute, split into error+, warn, info and everything else.
-    per_minute: BTreeMap<DateTime<Utc>, [u64; 4]>,
+    groups: HashMap<Key, Group>,
+    /// Lines whose pattern was let go.
+    folded: u64,
+    /// Lines per minute since 1970, split into error+, warn, info and everything else.
+    per_minute: BTreeMap<i64, [u64; 4]>,
     fields: HashMap<String, FieldCounts>,
-    first: Option<DateTime<Utc>>,
-    last: Option<DateTime<Utc>>,
+    first: Option<Timestamp>,
+    last: Option<Timestamp>,
 }
 
 #[derive(Debug, Default, Clone)]
@@ -48,11 +56,13 @@ struct FieldCounts {
 pub struct Report {
     pub total: u64,
     pub by_level: BTreeMap<String, u64>,
-    pub first: Option<DateTime<Utc>>,
-    pub last: Option<DateTime<Utc>>,
+    pub first: Option<Timestamp>,
+    pub last: Option<Timestamp>,
     pub error_rate_peak: Option<Peak>,
     pub top: Vec<TopMessage>,
-    /// Lines over time, for a chart: at most 60 buckets of 1 minute up to 1 day.
+    /// Lines in patterns too rare to keep, when a log has more than 10,000 different ones.
+    pub other_patterns: u64,
+    /// Lines over time, for a chart: at most 60 buckets of a round size.
     pub timeline: Vec<Bucket>,
     /// Structured fields, the most common first, with their most common values.
     pub fields: Vec<FieldStat>,
@@ -60,7 +70,7 @@ pub struct Report {
 
 #[derive(Debug, Serialize, PartialEq)]
 pub struct Bucket {
-    pub start: DateTime<Utc>,
+    pub start: Timestamp,
     pub minutes: i64,
     pub errors: u64,
     pub warnings: u64,
@@ -80,7 +90,7 @@ pub struct FieldStat {
 
 #[derive(Debug, Serialize)]
 pub struct Peak {
-    pub minute: DateTime<Utc>,
+    pub minute: Timestamp,
     pub errors: u64,
 }
 
@@ -96,8 +106,7 @@ impl Summary {
     /// Counts a line on the timeline only: cheap, for the "all lines" chart.
     pub fn add_activity(&mut self, r: &Record) {
         if let Some(ts) = r.ts {
-            let minute = ts.duration_trunc(TimeDelta::minutes(1)).unwrap_or(ts);
-            self.per_minute.entry(minute).or_default()[class(r.level)] += 1;
+            self.per_minute.entry(minute_of(ts)).or_default()[class(r.level)] += 1;
         }
     }
 
@@ -110,13 +119,12 @@ impl Summary {
         if let Some(ts) = r.ts {
             self.first = Some(self.first.map_or(ts, |f| f.min(ts)));
             self.last = Some(self.last.map_or(ts, |l| l.max(ts)));
-            let minute = ts.duration_trunc(TimeDelta::minutes(1)).unwrap_or(ts);
-            if r.level.is_some_and(|l| l >= Level::Error) {
-                *self.errors_per_minute.entry(minute).or_default() += 1;
-            }
-            self.per_minute.entry(minute).or_default()[class(r.level)] += 1;
+            self.per_minute.entry(minute_of(ts)).or_default()[class(r.level)] += 1;
         }
         for (k, v) in &r.fields {
+            if self.fields.len() >= MAX_FIELDS && !self.fields.contains_key(k) {
+                continue;
+            }
             let f = self.fields.entry(k.clone()).or_default();
             f.lines += 1;
             if v.len() > MAX_VALUE_LEN {
@@ -130,14 +138,23 @@ impl Summary {
                 f.overflow = true;
             }
         }
-        let g = self
-            .groups
-            .entry((r.level, fingerprint(&r.message)))
-            .or_default();
+        let g = self.groups.entry((r.level, pattern_of(r))).or_default();
         g.count += 1;
         if g.example.is_empty() {
             g.example = r.message.chars().take(200).collect();
         }
+        self.trim_patterns();
+    }
+
+    /// Lets go of the least telling half once there are twice as many patterns as are kept.
+    fn trim_patterns(&mut self) {
+        if self.groups.len() < 2 * MAX_PATTERNS {
+            return;
+        }
+        let mut all: Vec<_> = std::mem::take(&mut self.groups).into_iter().collect();
+        all.sort_by(|a, b| worst_first((&a.0, &a.1), (&b.0, &b.1)));
+        self.folded += all.drain(MAX_PATTERNS..).map(|(_, g)| g.count).sum::<u64>();
+        self.groups = all.into_iter().collect();
     }
 
     pub fn merge(mut self, other: Summary) -> Summary {
@@ -153,9 +170,8 @@ impl Summary {
                 mine.example = g.example;
             }
         }
-        for (m, n) in other.errors_per_minute {
-            *self.errors_per_minute.entry(m).or_default() += n;
-        }
+        self.folded += other.folded;
+        self.trim_patterns();
         for (m, c) in other.per_minute {
             let mine = self.per_minute.entry(m).or_default();
             for i in 0..4 {
@@ -163,6 +179,9 @@ impl Summary {
             }
         }
         for (k, f) in other.fields {
+            if self.fields.len() >= MAX_FIELDS && !self.fields.contains_key(&k) {
+                continue;
+            }
             let mine = self.fields.entry(k).or_default();
             mine.lines += f.lines;
             mine.overflow |= f.overflow;
@@ -187,15 +206,10 @@ impl Summary {
         self
     }
 
-    /// Top groups are ordered by severity first, then by count, so a rare
-    /// fatal error is not buried under a flood of info lines.
+    /// The `top` patterns, the worst first.
     pub fn report(&self, top: usize) -> Report {
         let mut groups: Vec<_> = self.groups.iter().collect();
-        groups.sort_by(|(ka, a), (kb, b)| {
-            kb.0.cmp(&ka.0)
-                .then(b.count.cmp(&a.count))
-                .then(ka.1.cmp(&kb.1))
-        });
+        groups.sort_by(|a, b| worst_first(*a, *b));
         let mut by_level: BTreeMap<String, u64> = self
             .by_level
             .iter()
@@ -210,12 +224,13 @@ impl Summary {
             first: self.first,
             last: self.last,
             error_rate_peak: self
-                .errors_per_minute
+                .per_minute
                 .iter()
-                .max_by(|a, b| a.1.cmp(b.1).then(b.0.cmp(a.0)))
-                .map(|(m, n)| Peak {
-                    minute: *m,
-                    errors: *n,
+                .filter(|(_, c)| c[0] > 0)
+                .max_by(|a, b| a.1[0].cmp(&b.1[0]).then(b.0.cmp(a.0)))
+                .map(|(m, c)| Peak {
+                    minute: at_minute(*m),
+                    errors: c[0],
                 }),
             top: groups
                 .into_iter()
@@ -227,6 +242,7 @@ impl Summary {
                     example: g.example.clone(),
                 })
                 .collect(),
+            other_patterns: self.folded,
             timeline: self.timeline(),
             fields: self.field_stats(),
         }
@@ -242,27 +258,26 @@ impl Summary {
 
     /// The bucket grid this summary's timeline uses: first bucket, minutes per
     /// bucket, number of buckets. None when no line had a time.
-    pub fn timeline_grid(&self) -> Option<(DateTime<Utc>, i64, usize)> {
+    pub fn timeline_grid(&self) -> Option<(Timestamp, i64, usize)> {
         let (&first, _) = self.per_minute.first_key_value()?;
         let (&last, _) = self.per_minute.last_key_value()?;
-        let span = (last - first).num_minutes() + 1;
-        let step = [1, 2, 5, 10, 15, 30, 60, 120, 180, 360, 720, 1440]
+        let years = (1..).map(|n| n * 365 * DAY);
+        let (start, step) = STEPS
             .into_iter()
-            .find(|s| (span + s - 1) / s <= MAX_BUCKETS)
-            .unwrap_or(1440);
-        let start = first
-            .duration_trunc(TimeDelta::minutes(step))
-            .unwrap_or(first);
-        let count = ((last - start).num_minutes() / step + 1) as usize;
-        Some((start, step, count))
+            .chain(years)
+            .map(|step| (first.div_euclid(step) * step, step))
+            .find(|(start, step)| (last - start) / step < MAX_BUCKETS)?;
+        let count = ((last - start) / step + 1) as usize;
+        Some((at_minute(start), step, count))
     }
 
     /// Counts lines into a given grid, so two summaries (say all lines and the
     /// matching ones) can be drawn on the same axis. Lines outside it are left out.
-    pub fn timeline_on(&self, start: DateTime<Utc>, step: i64, count: usize) -> Vec<Bucket> {
+    pub fn timeline_on(&self, start: Timestamp, step: i64, count: usize) -> Vec<Bucket> {
+        let from = minute_of(start);
         let mut buckets: Vec<Bucket> = (0..count)
             .map(|i| Bucket {
-                start: start + TimeDelta::minutes(step * i as i64),
+                start: at_minute(from + step * i as i64),
                 minutes: step,
                 errors: 0,
                 warnings: 0,
@@ -271,7 +286,7 @@ impl Summary {
             })
             .collect();
         for (m, c) in &self.per_minute {
-            let offset = (*m - start).num_minutes();
+            let offset = m - from;
             if offset < 0 {
                 continue;
             }
@@ -309,6 +324,50 @@ impl Summary {
     }
 }
 
+const DAY: i64 = 1440;
+/// Minutes per bucket people read easily: up to a day, then weeks, months and quarters.
+const STEPS: [i64; 17] = [
+    1,
+    2,
+    5,
+    10,
+    15,
+    30,
+    60,
+    120,
+    180,
+    360,
+    720,
+    DAY,
+    2 * DAY,
+    7 * DAY,
+    14 * DAY,
+    30 * DAY,
+    91 * DAY,
+];
+
+fn minute_of(ts: Timestamp) -> i64 {
+    ts.as_second().div_euclid(60)
+}
+
+/// The moment a minute starts; the first and last a time can be when it's outside them.
+fn at_minute(minute: i64) -> Timestamp {
+    Timestamp::from_second(minute.saturating_mul(60)).unwrap_or(if minute < 0 {
+        Timestamp::MIN
+    } else {
+        Timestamp::MAX
+    })
+}
+
+/// Severity first, then count, so a rare fatal error is not buried under a flood of info lines.
+/// A line that doesn't say how bad it is ranks with info.
+fn worst_first(a: (&Key, &Group), b: (&Key, &Group)) -> std::cmp::Ordering {
+    let rank = |k: &Key| k.0.unwrap_or(Level::Info);
+    (rank(b.0).cmp(&rank(a.0)))
+        .then(b.1.count.cmp(&a.1.count))
+        .then(a.0.cmp(b.0))
+}
+
 /// Which timeline series a line counts in.
 fn class(level: Option<Level>) -> usize {
     match level {
@@ -340,11 +399,7 @@ impl Report {
         let mut out = String::new();
         out.push_str(&format!("lines      {}\n", self.total));
         if let (Some(f), Some(l)) = (self.first, self.last) {
-            out.push_str(&format!(
-                "from       {}\nto         {}\n",
-                f.to_rfc3339(),
-                l.to_rfc3339()
-            ));
+            out.push_str(&format!("from       {}\nto         {}\n", f, l));
         }
         let levels: Vec<String> = Level::ALL
             .iter()
@@ -356,8 +411,7 @@ impl Report {
         if let Some(p) = &self.error_rate_peak {
             out.push_str(&format!(
                 "peak       {} errors in the minute from {}\n",
-                p.errors,
-                p.minute.to_rfc3339()
+                p.errors, p.minute
             ));
         }
         if self.timeline.len() > 1 {
@@ -381,6 +435,12 @@ impl Report {
         for t in &self.top {
             let level = t.level.map_or("-".to_string(), |l| l.to_string());
             out.push_str(&format!("{:>7}  {:<5}  {}\n", t.count, level, t.pattern));
+        }
+        if self.other_patterns > 0 {
+            out.push_str(&format!(
+                "{:>7}  lines with rarer patterns\n",
+                self.other_patterns
+            ));
         }
         let shown: Vec<&FieldStat> = self
             .fields
@@ -431,8 +491,8 @@ mod tests {
         assert_eq!(r.top[1].count, 3);
         let peak = r.error_rate_peak.unwrap();
         assert_eq!(
-            (peak.minute.to_rfc3339().as_str(), peak.errors),
-            ("2026-12-01T10:00:00+00:00", 2)
+            (peak.minute.to_string().as_str(), peak.errors),
+            ("2026-12-01T10:00:00Z", 2)
         );
     }
 
@@ -483,6 +543,57 @@ mod tests {
         assert!(t.len() <= 60);
         assert_eq!(t[0].minutes, 5);
         assert_eq!(t.iter().map(|b| b.info).sum::<u64>(), 300);
+    }
+
+    #[test]
+    fn never_more_than_sixty_buckets() {
+        for last in [
+            "2026-12-01T10:59:00Z",
+            "2026-12-01T11:00:30Z",
+            "2026-12-01T12:01:00Z",
+            "2027-01-31T00:00:00Z",
+            "2041-06-01T00:00:00Z",
+            "9999-12-30T00:00:00Z",
+        ] {
+            let t = summary(&["2026-12-01T10:01:00Z INFO a", &format!("{last} ERROR b")])
+                .report(5)
+                .timeline;
+            assert!(t.len() <= 60, "{last}: {}", t.len());
+            assert_eq!((t[0].info, t.last().unwrap().errors), (1, 1), "{last}");
+        }
+        let t = summary(&["0001-01-01T00:00:00Z INFO a", "9999-12-30T00:00:00Z INFO b"]);
+        assert!(t.report(5).timeline.len() <= 60);
+    }
+
+    #[test]
+    fn a_log_of_unique_messages_stays_small_and_keeps_the_worst() {
+        let word = |mut n: usize| {
+            let mut w = String::from("job ");
+            for _ in 0..5 {
+                w.push((b'a' + (n % 26) as u8) as char);
+                n /= 26;
+            }
+            w
+        };
+        let mut s = Summary::default();
+        s.add(&parse_line("ERROR disk full"));
+        for i in 0..45_000 {
+            s.add(&parse_line(&format!("INFO {}", word(i))));
+            s.add(&parse_line("INFO tick"));
+        }
+        assert!(s.groups.len() < 2 * MAX_PATTERNS);
+        let r = s.report(2);
+        assert_eq!(
+            (r.top[0].pattern.as_str(), r.top[0].count),
+            ("disk full", 1)
+        );
+        assert_eq!(
+            (r.top[1].pattern.as_str(), r.top[1].count),
+            ("tick", 45_000)
+        );
+        let kept: u64 = s.groups.values().map(|g| g.count).sum();
+        assert_eq!(kept + r.other_patterns, r.total);
+        assert!(r.render_text().contains("lines with rarer patterns"));
     }
 
     #[test]

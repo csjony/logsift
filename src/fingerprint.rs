@@ -5,6 +5,8 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
+use crate::record::{Format, Record};
+
 static RULES: LazyLock<Vec<(Regex, &'static str)>> = LazyLock::new(|| {
     [
         (
@@ -37,9 +39,21 @@ pub fn fingerprint(message: &str) -> String {
     out.chars().take(160).collect()
 }
 
+/// The pattern a record is grouped under. A request keeps its status: that /cart answered 502 and
+/// not 200 is the point.
+pub fn pattern_of(r: &Record) -> String {
+    if r.format == Format::Access
+        && let Some((request, status)) = r.message.rsplit_once(' ')
+    {
+        return format!("{} {status}", fingerprint(request));
+    }
+    fingerprint(&r.message)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::parse::parse_line;
     use proptest::prelude::*;
 
     #[test]
@@ -56,6 +70,12 @@ mod tests {
             fingerprint(r#"order 3f2b1c4e-8a7d-4e21-9c55-1b2a3c4d5e6f rejected: "card declined""#),
             r#"order <uuid> rejected: "<str>""#
         );
+    }
+
+    #[test]
+    fn a_request_keeps_its_status() {
+        let line = r#"10.0.0.7 - - [01/Dec/2026:10:00:00 +0000] "GET /orders/812?page=2 HTTP/1.1" 502 157 "-" "curl/8""#;
+        assert_eq!(pattern_of(&parse_line(line)), "GET /orders/<n> 502");
     }
 
     proptest! {

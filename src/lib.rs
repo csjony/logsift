@@ -1,4 +1,4 @@
-//! Logsift: search and summarise JSON, logfmt and plain-text logs.
+//! Logsift: search and summarise JSON, logfmt, web server, syslog and plain-text logs.
 
 pub mod filter;
 pub mod fingerprint;

@@ -2,14 +2,19 @@ import init, { run } from "./pkg/logsift_web.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const FILTERS = ["level", "field", "match", "exclude", "since", "until"];
-const LABELS = { level: "level", field: "field", match: "matches", exclude: "without", since: "from", until: "until" };
+const FILTERS = ["level", "field", "match", "pattern", "exclude", "without", "since", "until"];
+const LABELS = { level: "level", field: "field", match: "matches", pattern: "only", exclude: "no match for", without: "without", since: "from", until: "until" };
 let timer;
 let last = null; // the latest output, for click handlers
-let isSample = false;
+let sample = ""; // which sample is shown, or none
+let day = ""; // the day the log starts on, for filters like 14:15
 let limit = 60;
+let allPatterns = false;
 let sourceName = "";
 const opened = new Set(); // line numbers expanded in the table
+
+/** "14:15" means that time in the log that is open, not today. */
+const onTheDay = (v) => (/^\d\d:\d\d$/.test(v.trim()) && day ? `${day}T${v.trim()}:00Z` : v.trim() || null);
 
 function options() {
   return {
@@ -17,12 +22,14 @@ function options() {
     fields: $("field").value ? [$("field").value] : [],
     match: $("match").value ? [$("match").value] : [],
     exclude: $("exclude").value ? [$("exclude").value] : [],
-    since: $("since").value || null,
-    until: $("until").value || null,
+    patterns: $("pattern").value ? [$("pattern").value] : [],
+    not_patterns: $("without").value ? [$("without").value] : [],
+    since: onTheDay($("since").value),
+    until: onTheDay($("until").value),
     ignore_case: $("icase").checked,
     now_ms: Date.now(),
     limit,
-    top: 8,
+    top: 200,
   };
 }
 
@@ -33,11 +40,13 @@ function set(id, value) {
 
 function cliLine(o) {
   const q = (v) => (/^[\w.:=\/-]+$/.test(v) ? v : `'${v.replace(/'/g, "'\\''")}'`);
-  const parts = ["logsift search app.log"];
+  const parts = [`logsift search ${SAMPLES[sample]?.file ?? "app.log"}`];
   if (o.level) parts.push(`--level ${o.level}`);
   o.fields.forEach((f) => parts.push(`--field ${q(f)}`));
   o.match.forEach((m) => parts.push(`-e ${q(m)}`));
   o.exclude.forEach((m) => parts.push(`-v ${q(m)}`));
+  o.patterns.forEach((p) => parts.push(`--pattern ${q(p)}`));
+  o.not_patterns.forEach((p) => parts.push(`--not-pattern ${q(p)}`));
   if (o.since) parts.push(`--since ${q(o.since)}`);
   if (o.until) parts.push(`--until ${q(o.until)}`);
   if (o.ignore_case) parts.push("-i");
@@ -48,15 +57,6 @@ const hhmm = (t) => (t ? t.slice(11, 16) : "");
 const clock = (t) => (t ? t.slice(11, 19) : "");
 const total = (b) => b.errors + b.warnings + b.info + b.other;
 const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
-
-/** A pattern like "charge for order <n> failed" as a regex that finds its lines. */
-function patternRegex(p) {
-  const holes = { "<uuid>": "[0-9a-fA-F-]{36}", "<time>": "\\S+", "<ip>": "[\\d.:]+", "<email>": "\\S+@\\S+", "<url>": "https?://\\S+",
-    "<hex>": "(?:0x)?[0-9a-fA-F]+", '"<str>"': '"[^"]*"', "<n>": "\\d+(?:\\.\\d+)?[a-z%]*" };
-  return p.split(/(<uuid>|<time>|<ip>|<email>|<url>|<hex>|"<str>"|<n>)/)
-    .map((part) => holes[part] ?? part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .join("");
-}
 
 function renderChart(out) {
   const all = out.activity;
@@ -70,7 +70,7 @@ function renderChart(out) {
   const max = Math.max(1, ...all.map(total));
   const bw = W / all.length;
   const y = (n) => ((base - top) * n) / max;
-  const since = $("since").value, until = $("until").value;
+  const since = onTheDay($("since").value), until = onTheDay($("until").value);
   const end = (b) => new Date(Date.parse(b.start) + b.minutes * 60000).toISOString().replace(".000Z", "Z");
   let svg = "";
   all.forEach((b, i) => {
@@ -104,13 +104,16 @@ function renderLevels(logs, o) {
 
 /** One sentence on what the log holds, with a way straight to the trouble. */
 function renderStory(logs) {
-  const whole = JSON.parse(run(logs, JSON.stringify({ level: null, fields: [], match: [], exclude: [], since: null, until: null, ignore_case: false, now_ms: Date.now(), limit: 0, top: 1 })));
+  const whole = JSON.parse(run(logs, JSON.stringify({ now_ms: Date.now(), limit: 0, top: 1 })));
   const s = whole.summary;
+  day = s.first?.slice(0, 10) ?? "";
   const errors = (s.by_level?.error || 0) + (s.by_level?.fatal || 0);
-  const what = isSample ? "an hour of a made-up shop's logs" : esc(sourceName);
+  const what = SAMPLES[sample]?.what ?? esc(sourceName);
   const peak = s.error_rate_peak;
   $("story").innerHTML = `This is ${what}: <b>${plural(whole.lines, "line", "lines")}</b>, ${errors ? `<b>${plural(errors, "error", "errors")}</b>` : "no errors"}.` +
-    (peak ? ` They peak at ${hhmm(peak.minute)}. <button type="button" id="peak">Show me what happened</button>` : "");
+    (peak ? ` They peak at ${hhmm(peak.minute)}. <button type="button" id="peak">Show me what happened</button>` : "") +
+    (sample ? ` Or open <button type="button" id="other">${SAMPLES[SAMPLES[sample].other].link}</button>.` : "");
+  $("other")?.addEventListener("click", () => loadSample(SAMPLES[sample].other));
   $("peak")?.addEventListener("click", () => {
     const at = Date.parse(peak.minute);
     $("since").value = new Date(at - 3 * 60000).toISOString().replace(".000Z", "Z");
@@ -150,11 +153,14 @@ function render() {
   renderLevels(logs, o);
   renderChart(out);
   const s = out.summary;
-  $("patterns").innerHTML = s.top.map((t, i) =>
+  const few = 8;
+  $("patterns").innerHTML = s.top.slice(0, allPatterns ? undefined : few).map((t, i) =>
     `<div class="pattern"><div class="n">${t.count.toLocaleString()}</div>` +
     `<div class="p">${t.level ? `<span class="lvl ${t.level}">${t.level.toUpperCase()}</span>` : ""}${esc(t.pattern)}</div>` +
     `<div class="acts"><button type="button" data-only="${i}" aria-label="Show only these lines">Only these</button><button type="button" data-hide="${i}" aria-label="Hide these lines">Hide</button></div></div>`,
   ).join("") || `<p class="muted">Nothing matches.</p>`;
+  $("more-patterns").hidden = s.top.length <= few;
+  $("more-patterns").textContent = allPatterns ? "Show the worst only" : `Show all ${s.top.length} messages`;
 
   // A field whose values are nearly all different (a request id) gets no chips: one line each says nothing.
   const fields = s.fields.filter((f) => f.top.length).slice(0, 7);
@@ -173,33 +179,39 @@ function render() {
       `<td>${r.level ? `<span class="lvl ${r.level}">${r.level.toUpperCase()}</span>` : ""}</td><td class="msg">${esc(r.message)}</td></tr>`;
     if (!opened.has(h.line)) return row;
     const kv = Object.entries(r.fields || {}).map(([k, v]) => `<button type="button" data-field="${esc(k)}=${esc(v)}"><i>${esc(k)}=</i>${esc(v)}</button>`).join("");
-    return row + `<tr class="detail"><td colspan="3"><div class="kv">${kv || `<span class="muted">A plain-text line, so no fields.</span>`}</div><pre>${esc(h.raw)}</pre></td></tr>`;
+    return row + `<tr class="detail"><td colspan="3"><div class="kv">${kv || `<span class="muted">Nothing but the message in this one.</span>`}</div><pre>${esc(h.raw)}</pre></td></tr>`;
   }).join("") || `<tr><td colspan="3">No lines match these filters.</td></tr>`;
 }
 
 const schedule = () => { clearTimeout(timer); timer = setTimeout(render, 120); };
 
-function useLogs(text, source) {
+const SAMPLES = {
+  shop: { file: "sample.log", what: "an hour of a made-up shop's logs", link: "the shop's log", other: "server" },
+  server: { file: "server.log", what: "an hour of a made-up web server: nginx, ssh and the kernel in one file", link: "a web server's log", other: "shop" },
+};
+
+function useLogs(text, source, which = "") {
   $("logs").value = text;
   opened.clear();
   limit = 60;
-  isSample = source === "";
+  allPatterns = false;
+  sample = which;
   sourceName = source;
-  $("sample").hidden = isSample;
+  $("sample").hidden = sample !== "";
   FILTERS.forEach((id) => ($(id).value = ""));
   renderStory(text);
   render();
 }
 
-async function loadSample() {
-  useLogs(await (await fetch("sample.log")).text(), "");
+async function loadSample(which = "shop") {
+  useLogs(await (await fetch(SAMPLES[which].file)).text(), "", which);
 }
 
 // Wiring.
 await init();
 ["field", "match", "exclude", "since", "until", "icase"].forEach((id) => $(id).addEventListener("input", schedule));
 $("logs").addEventListener("input", () => {
-  isSample = false;
+  sample = "";
   sourceName = "your edited log";
   $("sample").hidden = false;
   renderStory($("logs").value);
@@ -208,12 +220,13 @@ $("logs").addEventListener("input", () => {
 $("filters").addEventListener("submit", (e) => e.preventDefault());
 $("levels").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set("level", b.dataset.level); });
 $("more").addEventListener("click", () => { limit += 200; render(); });
+$("more-patterns").addEventListener("click", () => { allPatterns = !allPatterns; render(); });
 $("copy").addEventListener("click", async () => {
   await navigator.clipboard.writeText($("cli").textContent);
   $("copy").textContent = "Copied";
   setTimeout(() => ($("copy").textContent = "Copy"), 1500);
 });
-$("sample").addEventListener("click", loadSample);
+$("sample").addEventListener("click", () => loadSample());
 $("file").addEventListener("change", async (e) => {
   const f = e.target.files[0];
   if (f) useLogs(await f.text(), f.name);
@@ -230,11 +243,10 @@ $("patterns").addEventListener("click", (e) => {
   if (!b || !last) return;
   const t = last.summary.top[Number(b.dataset.only ?? b.dataset.hide)];
   if (b.dataset.only !== undefined) {
-    $("match").value = patternRegex(t.pattern);
     if (["warn", "error"].includes(t.level)) $("level").value = t.level;
-    render();
+    set("pattern", t.pattern);
   }
-  else set("exclude", patternRegex(t.pattern));
+  else set("without", t.pattern);
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-field]");

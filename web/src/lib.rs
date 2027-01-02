@@ -1,14 +1,14 @@
 //! The same parsing, filtering and summary code as the `logsift` CLI, exposed to the
 //! browser. Everything runs on the visitor's machine; no log text leaves the page.
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
 
 use logsift::filter::Filter;
 use logsift::level::Level;
-use logsift::parse::parse_line;
+use logsift::parse::parse_line_at;
 use logsift::record::Record;
 use logsift::summary::{Bucket, Report, Summary};
 use logsift::timearg::parse_time_arg;
@@ -24,6 +24,9 @@ pub struct Options {
     pub include: Vec<String>,
     pub exclude: Vec<String>,
     pub fields: Vec<String>,
+    /// Message patterns, as the summary gives them.
+    pub patterns: Vec<String>,
+    pub not_patterns: Vec<String>,
     pub ignore_case: bool,
     /// Milliseconds since the epoch, so "15m" means 15 minutes before the page's clock.
     pub now_ms: i64,
@@ -50,7 +53,7 @@ pub struct Output {
 }
 
 pub fn build_filter(o: &Options) -> Result<Filter, String> {
-    let now: DateTime<Utc> = DateTime::from_timestamp_millis(o.now_ms).unwrap_or_default();
+    let now = Timestamp::from_millisecond(o.now_ms).unwrap_or_default();
     let regex = |p: &String| {
         let p = if o.ignore_case {
             format!("(?i){p}")
@@ -99,12 +102,15 @@ pub fn build_filter(o: &Options) -> Result<Filter, String> {
             .map(regex)
             .collect::<Result<_, _>>()?,
         fields,
+        patterns: o.patterns.clone(),
+        not_patterns: o.not_patterns.clone(),
     })
 }
 
 /// Runs a search and a summary over `logs` in one pass.
 pub fn analyse(logs: &str, o: &Options) -> Result<Output, String> {
     let filter = build_filter(o)?;
+    let now = Timestamp::from_millisecond(o.now_ms).unwrap_or_default();
     let limit = if o.limit == 0 { 200 } else { o.limit };
     let mut summary = Summary::default();
     let mut everything = Summary::default();
@@ -115,7 +121,7 @@ pub fn analyse(logs: &str, o: &Options) -> Result<Output, String> {
             continue;
         }
         lines += 1;
-        let record = parse_line(raw);
+        let record = parse_line_at(raw, now);
         everything.add_activity(&record);
         if !filter.matches(raw, &record) {
             continue;

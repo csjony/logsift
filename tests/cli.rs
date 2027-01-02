@@ -1,4 +1,6 @@
-use std::io::Write;
+use std::io::{BufRead, BufReader, Read, Write};
+use std::process::Stdio;
+use std::time::Duration;
 
 use assert_cmd::Command;
 use predicates::prelude::*;
@@ -160,4 +162,146 @@ fn missing_file_is_an_error() {
         .assert()
         .code(2)
         .stderr(predicate::str::contains("cannot open"));
+}
+
+fn gzip(data: &[u8]) -> Vec<u8> {
+    let mut enc = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    enc.write_all(data).unwrap();
+    enc.finish().unwrap()
+}
+
+#[test]
+fn one_missing_file_does_not_cost_the_others() {
+    for args in [
+        ["search", "-c", "no-such.log", APP],
+        ["summary", "--json", "no-such.log", APP],
+        ["fields", "--ignore-case", "no-such.log", APP],
+    ] {
+        let out = logsift().args(args).output().unwrap();
+        assert_eq!(out.status.code(), Some(2), "{args:?}");
+        assert!(!out.stdout.is_empty(), "{args:?}");
+        let err = String::from_utf8(out.stderr).unwrap();
+        assert!(err.contains("cannot open no-such.log"), "{err}");
+    }
+}
+
+#[test]
+fn a_gzip_file_cut_short_gives_what_it_has() {
+    let dir = tempfile::tempdir().unwrap();
+    let cut = dir.path().join("rotating.gz");
+    let lines: String = (0..20_000)
+        .map(|i| {
+            format!(
+                "2026-12-01 10:00:00 ERROR job {} failed\n",
+                i * 7919 % 10_007
+            )
+        })
+        .collect();
+    let whole = gzip(lines.as_bytes());
+    std::fs::write(&cut, &whole[..whole.len() / 2]).unwrap();
+    let out = logsift()
+        .args(["summary", "--json", cut.to_str().unwrap()])
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("stopped reading"));
+    let r: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert!((5_000..15_000).contains(&r["total"].as_u64().unwrap()));
+}
+
+#[test]
+fn gzip_through_a_pipe() {
+    logsift()
+        .args(["search", "-c"])
+        .write_stdin(gzip(&std::fs::read(APP).unwrap()))
+        .assert()
+        .success()
+        .stdout("7\n");
+}
+
+/// What `tail -F app.log | logsift search --level error` needs: the match shows while the pipe
+/// is still open.
+#[test]
+fn a_match_shows_while_the_log_is_still_being_written() {
+    let mut child = std::process::Command::new(assert_cmd::cargo::cargo_bin!("logsift"))
+        .args(["search", "--level", "error"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut stdin = child.stdin.take().unwrap();
+    let mut stdout = BufReader::new(child.stdout.take().unwrap());
+    let (send, arrived) = std::sync::mpsc::channel();
+    let reader = std::thread::spawn(move || {
+        let mut first = String::new();
+        stdout.read_line(&mut first).unwrap();
+        send.send(first).unwrap();
+        let mut rest = String::new();
+        stdout.read_to_string(&mut rest).unwrap();
+        rest
+    });
+    writeln!(stdin, "INFO fine\nERROR disk full").unwrap();
+    let first = arrived
+        .recv_timeout(Duration::from_secs(20))
+        .expect("the match is printed before the input ends");
+    assert_eq!(first, "ERROR disk full\n");
+    writeln!(stdin, "ERROR still full").unwrap();
+    drop(stdin);
+    assert_eq!(reader.join().unwrap(), "ERROR still full\n");
+    assert!(child.wait().unwrap().success());
+}
+
+#[test]
+fn a_pattern_from_the_summary_finds_its_lines() {
+    let p = "payment <n> failed: card declined";
+    logsift()
+        .args(["search", "-c", "--pattern", p, APP])
+        .assert()
+        .success()
+        .stdout("2\n");
+    logsift()
+        .args(["search", "-c", "--not-pattern", p, APP])
+        .assert()
+        .success()
+        .stdout("5\n");
+}
+
+#[test]
+fn web_server_and_system_logs() {
+    logsift()
+        .args([
+            "search",
+            "--level",
+            "error",
+            "--json",
+            "tests/data/access.log",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains(
+            r#""message":"POST /checkout 502""#,
+        ));
+    logsift()
+        .args(["summary", "tests/data/access.log", "tests/data/syslog"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("GET /cart/<n> 200"))
+        .stdout(predicate::str::contains(
+            "Failed password for root from <ip> port <n> ssh2",
+        ))
+        .stdout(predicate::str::contains("app         sshd 3, kernel 1"));
+}
+
+#[test]
+fn limits_and_times_at_the_edge() {
+    logsift()
+        .args(["search", "-n", "0", APP])
+        .assert()
+        .code(1)
+        .stdout("");
+    logsift()
+        .args(["search", "--since", "99999999999999w", APP])
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("too long ago"));
 }

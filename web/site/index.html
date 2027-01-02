@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logsift: search logs and find what broke</title>
-<meta name="description" content="Logsift searches and sums up JSON, logfmt and plain-text logs. Written in Rust; this page runs the same code in your browser.">
+<meta name="description" content="Logsift searches and sums up JSON, logfmt, nginx, syslog and plain-text logs. Written in Rust; this page runs the same code in your browser.">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d7f25c'/%3E%3Cpath d='M8 10h16M8 16h11M8 22h6' stroke='%23141812' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -24,17 +24,19 @@
         <label class="big" for="match"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Lines that match</span><input id="match" type="search" placeholder="Search, e.g. charge|refund" spellcheck="false"></label>
         <div class="files">
           <label class="button" for="file" id="file-label">Open your own log</label>
-          <input id="file" type="file" accept=".log,.txt,.jsonl,.json,.ndjson" class="sr">
+          <input id="file" type="file" class="sr">
           <button id="sample" type="button" hidden>Back to the sample</button>
         </div>
       </div>
       <div class="levels" id="levels" role="group" aria-label="Lowest level to show"></div>
       <input id="level" type="hidden" value="">
+      <input id="pattern" type="hidden" value="">
+      <input id="without" type="hidden" value="">
       <details class="more"><summary>More filters</summary>
         <div class="fields">
           <label>Leave out lines that match<input id="exclude" placeholder="healthz" spellcheck="false"></label>
           <label>A field has this value<input id="field" placeholder="service=payments" spellcheck="false"></label>
-          <label>From<input id="since" placeholder="14:15, or 30m ago as 30m" spellcheck="false"></label>
+          <label>From<input id="since" placeholder="14:15" spellcheck="false"></label>
           <label>Until<input id="until" placeholder="14:30" spellcheck="false"></label>
           <label class="inline"><input id="icase" type="checkbox"> Ignore upper and lower case</label>
         </div>
@@ -56,6 +58,7 @@
       <section class="panel">
         <div class="head"><h2>What the lines say</h2><p>Similar messages folded together, worst first</p></div>
         <div id="patterns"></div>
+        <button id="more-patterns" type="button" hidden>Show all messages</button>
       </section>
       <section class="panel">
         <div class="head"><h2>Lines</h2><p id="shown"></p></div>
